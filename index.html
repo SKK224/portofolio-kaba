@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sekou Kaba — Opérations & Développement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14182B;
+    --ink-soft:#2A3050;
+    --gold:#E7A33E;
+    --gold-soft:#F3C878;
+    --paper:#F2EEE3;
+    --paper-hi:#FAF8F1;
+    --teal:#3F6B63;
+    --line:rgba(20,24,43,0.14);
+    --max:1080px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  ::selection{background:var(--gold); color:var(--ink);}
+
+  /* -------- NAV -------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(242,238,227,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.1rem;
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:8px;
+    background:var(--ink); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem; font-weight:600;
+  }
+  .navlinks{display:flex; gap:28px; font-size:0.9rem;}
+  .navlinks a{text-decoration:none; color:var(--ink-soft); position:relative; padding-bottom:2px;}
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a::after{
+    content:''; position:absolute; left:0; bottom:-2px; width:0; height:1.5px;
+    background:var(--gold); transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navtoggle{display:none; background:none; border:none; font-size:1.4rem; cursor:pointer; color:var(--ink);}
+
+  /* -------- HERO -------- */
+  header.hero{padding:64px 0 0;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem;
+    text-transform:uppercase; letter-spacing:0.12em;
+    color:var(--teal);
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:22px; height:1px; background:var(--teal);}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.6rem);
+    font-weight:600;
+    line-height:0.98;
+  }
+  .hero h1 em{
+    font-style:italic; font-weight:500; color:var(--gold);
+    display:block;
+  }
+  .hero p.lead{
+    max-width:560px; margin-top:22px;
+    font-size:1.08rem; color:var(--ink-soft);
+  }
+  .hero-cta{display:flex; gap:16px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem;
+    padding:13px 22px; border-radius:2px; text-decoration:none;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--ink); color:var(--gold-soft);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 18px rgba(20,24,43,0.25);}
+  .btn-ghost{border:1px solid var(--ink); color:var(--ink);}
+  .btn-ghost:hover{transform:translateY(-2px); background:var(--ink); color:var(--paper-hi);}
+
+  /* -------- MANIFEST BAR (signature element) -------- */
+  .manifest{
+    margin-top:56px;
+    background:var(--ink);
+    color:var(--paper-hi);
+    overflow:hidden;
+  }
+  .manifest .wrap{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    padding:0;
+  }
+  .manifest .field{
+    padding:20px 20px 20px 0;
+    border-right:1px solid rgba(255,255,255,0.12);
+  }
+  .manifest .field:last-child{border-right:none;}
+  .manifest .field span.k{
+    display:block; font-family:'IBM Plex Mono', monospace;
+    font-size:0.68rem; text-transform:uppercase; letter-spacing:0.14em;
+    color:var(--gold-soft); opacity:0.8; margin-bottom:6px;
+  }
+  .manifest .field span.v{
+    font-family:'IBM Plex Mono', monospace; font-size:0.92rem;
+  }
+  .manifest .field span.v .cursor{
+    display:inline-block; width:7px; height:1em; background:var(--gold);
+    margin-left:2px; vertical-align:middle; animation:blink 1s step-end infinite;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* -------- SECTIONS -------- */
+  section{padding:88px 0;}
+  section.tight{padding:64px 0;}
+  .section-head{
+    display:flex; align-items:baseline; gap:16px; margin-bottom:44px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--gold);
+  }
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem); font-weight:600;}
+  .rule{flex:1; height:1px; background:var(--line);}
+
+  /* about */
+  .about-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:56px; align-items:start;}
+  .about-grid p{color:var(--ink-soft); margin-bottom:16px;}
+  .quali-list{list-style:none; padding:0; margin:0; display:grid; gap:10px;}
+  .quali-list li{
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem;
+    display:flex; gap:10px; align-items:baseline;
+    padding-bottom:10px; border-bottom:1px dashed var(--line);
+  }
+  .quali-list li::before{content:'—'; color:var(--gold);}
+
+  /* experience timeline */
+  .timeline{border-left:1px solid var(--line); margin-left:6px;}
+  .tl-item{position:relative; padding:0 0 46px 34px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:''; position:absolute; left:-6px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--gold);
+  }
+  .tl-date{font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--teal); margin-bottom:6px; display:block;}
+  .tl-role{font-family:'Fraunces', serif; font-size:1.25rem; font-weight:600;}
+  .tl-org{color:var(--ink-soft); font-size:0.95rem; margin-bottom:10px; font-style:italic;}
+  .tl-item ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:0.94rem;}
+  .tl-item li{margin-bottom:4px;}
+
+  /* skills */
+  .skills-grid{display:grid; grid-template-columns:1fr 1fr; gap:28px;}
+  .skill-card{
+    background:var(--paper-hi); border:1px solid var(--line);
+    padding:26px 26px 22px;
+  }
+  .skill-card h3{
+    font-size:1rem; font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase; letter-spacing:0.08em;
+    margin-bottom:16px; display:flex; align-items:center; gap:8px;
+  }
+  .dot{width:8px; height:8px; border-radius:50%; display:inline-block;}
+  .dot-gold{background:var(--gold);}
+  .dot-teal{background:var(--teal);}
+  .tag-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    padding:6px 11px; border:1px solid var(--line); border-radius:2px;
+    color:var(--ink-soft);
+  }
+  .skill-card.tech .tag{border-color:rgba(63,107,99,0.35); color:var(--teal);}
+
+  /* projects */
+  .proj-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:24px;}
+  .proj-card{
+    border:1px solid var(--line); background:var(--paper-hi);
+    padding:26px; display:flex; flex-direction:column; gap:14px;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .proj-card:hover{transform:translateY(-4px); box-shadow:0 14px 30px rgba(20,24,43,0.1);}
+  .proj-status{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem;
+    text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--teal); display:flex; align-items:center; gap:6px;
+  }
+  .proj-status .dot{background:var(--teal);}
+  .proj-card h3{font-size:1.2rem; font-weight:600;}
+  .proj-card p{font-size:0.92rem; color:var(--ink-soft); margin:0; flex:1;}
+
+  /* education + interests */
+  .duo-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  .edu-item{margin-bottom:22px;}
+  .edu-item .tl-date{margin-bottom:4px;}
+  .edu-item h3{font-size:1.05rem; font-weight:600;}
+  .edu-item p{margin:2px 0 0; color:var(--ink-soft); font-size:0.92rem; font-style:italic;}
+  .interest-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;}
+  .interest-row span{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    padding:7px 12px; background:var(--paper); border:1px solid var(--line);
+  }
+
+  /* contact */
+  footer#contact{
+    background:var(--ink); color:var(--paper-hi); padding:88px 0 40px;
+  }
+  footer .section-head h2{color:var(--paper-hi);}
+  footer .section-num{color:var(--gold);}
+  footer .rule{background:rgba(255,255,255,0.14);}
+  .contact-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:56px;}
+  .contact-info p{color:rgba(250,248,241,0.72); margin-bottom:24px;}
+  .contact-row{
+    display:flex; gap:12px; align-items:center; margin-bottom:14px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.9rem;
+  }
+  .contact-row .k{color:var(--gold); width:90px; flex-shrink:0; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.1em;}
+  .contact-row a{text-decoration:none; color:var(--paper-hi); border-bottom:1px solid rgba(255,255,255,0.25);}
+  .contact-row a:hover{border-color:var(--gold);}
+
+  form#contactForm{display:flex; flex-direction:column; gap:14px;}
+  form#contactForm input, form#contactForm textarea{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.18);
+    color:var(--paper-hi); padding:14px; font-family:'IBM Plex Sans', sans-serif;
+    font-size:0.95rem; border-radius:2px;
+  }
+  form#contactForm input::placeholder, form#contactForm textarea::placeholder{color:rgba(250,248,241,0.4);}
+  form#contactForm textarea{min-height:120px; resize:vertical;}
+  form#contactForm button{
+    align-self:flex-start; background:var(--gold); color:var(--ink);
+    border:none; padding:14px 26px; font-family:'IBM Plex Mono', monospace;
+    font-weight:600; font-size:0.85rem; cursor:pointer; border-radius:2px;
+    transition:transform .18s ease;
+  }
+  form#contactForm button:hover{transform:translateY(-2px);}
+  .form-note{font-size:0.78rem; color:rgba(250,248,241,0.45); margin-top:-4px;}
+
+  .foot-bottom{
+    margin-top:70px; padding-top:24px; border-top:1px solid rgba(255,255,255,0.12);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:rgba(250,248,241,0.45);
+  }
+
+  /* reveal on scroll */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    .manifest .field span.v .cursor{animation:none;}
+  }
+
+  /* responsive */
+  @media (max-width: 860px){
+    .about-grid, .duo-grid, .contact-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr;}
+    .proj-grid{grid-template-columns:1fr;}
+    .manifest .wrap{grid-template-columns:1fr 1fr;}
+    .manifest .field{border-bottom:1px solid rgba(255,255,255,0.12); padding:16px;}
+  }
+  @media (max-width: 640px){
+    .navlinks{
+      position:absolute; top:100%; left:0; right:0;
+      flex-direction:column; background:var(--paper-hi);
+      padding:18px 28px; border-bottom:1px solid var(--line);
+      display:none; gap:16px;
+    }
+    .navlinks.open{display:flex;}
+    .navtoggle{display:block;}
+    .manifest .wrap{grid-template-columns:1fr;}
+    section{padding:60px 0;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="brand-mark">SK</span> Sekou Kaba</div>
+    <button class="navtoggle" id="navToggle" aria-label="Menu">☰</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#profil">Profil</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#formation">Formation</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow mono">Conakry, Guinée</span>
+    <h1>Informaticien & opérationnel,<br><em>en spécialisation développement.</em></h1>
+    <p class="lead">Après des postes en opérations portuaires puis en sécurité et supervision CCTV, j'exerce aujourd'hui comme informaticien dans la fonction publique, au sein d'un cabinet informatique — et je construis, en parallèle, les outils et automatisations qui feront tourner mon entreprise de services numériques, SOMMETECH. Une même discipline traverse ces étapes : organiser des systèmes qui tiennent la route.</p>
+    <div class="hero-cta">
+      <a href="#parcours" class="btn btn-primary">Voir mon parcours →</a>
+      <a href="#contact" class="btn btn-ghost">Me contacter</a>
+    </div>
+  </div>
+
+  <div class="manifest">
+    <div class="wrap">
+      <div class="field"><span class="k">Réf.</span><span class="v mono">SK—2026</span></div>
+      <div class="field"><span class="k">Origine</span><span class="v mono">Opérations Portuaires</span></div>
+      <div class="field"><span class="k">Destination</span><span class="v mono" id="typewriter"></span></div>
+      <div class="field"><span class="k">Statut</span><span class="v mono">En transit</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="profil">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">01</span>
+      <h2>Profil</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <p>Professionnel bilingue (français / anglais), dynamique et orienté résultats, avec une expérience passant par la logistique portuaire, la sécurité opérationnelle et aujourd'hui la fonction publique, au sein d'un cabinet informatique. Ce parcours m'a donné une double lecture des organisations : celle du terrain — opérations, sécurité, protocoles — et celle des systèmes qui les font tourner.</p>
+        <p>En parallèle, je construis ma trajectoire vers le développement backend et l'intelligence artificielle : apprentissage autonome de Python et FastAPI, formations en no-code, DevOps et agents IA autonomes pour l'entreprise. Je fonde aussi SOMMETECH, une ESN destinée aux PME guinéennes, pour qui je conçois déjà des outils métier — invoices, suivi de consommation, plannings de réservation.</p>
+        <p>Passionné par l'innovation et la responsabilité sociale, je suis déterminé à faire converger organisation opérationnelle et outillage numérique au service de la croissance des entreprises que j'accompagne.</p>
+      </div>
+      <ul class="quali-list">
+        <li>Organisé et planifié</li>
+        <li>Capacité à gérer le stress</li>
+        <li>Proactif et autonome</li>
+        <li>Bonne aptitude oratoire</li>
+        <li>Discret, rigoureux et loyal</li>
+        <li>Apprentissage technique continu</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="parcours" style="background:var(--paper-hi); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">02</span>
+      <h2>Expériences professionnelles</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <span class="tl-date">Septembre 2025 — Présent</span>
+        <div class="tl-role">[Intitulé à préciser]</div>
+        <div class="tl-org">Fonction publique — Cabinet informatique</div>
+        <ul>
+          <li>[À compléter avec tes missions actuelles]</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">Août 2024 — Août 2025</span>
+        <div class="tl-role">Assistant Sécurité et Opérateur CCTV (SOC)</div>
+        <div class="tl-org">CR18 — Sous-traitant de Rio Tinto, Projet Simandou</div>
+        <ul>
+          <li>Surveillance en temps réel via systèmes CCTV pour assurer la sécurité des installations minières</li>
+          <li>Analyse des incidents de sécurité, mesures correctives et coordination avec les équipes de sécurité et les autorités locales</li>
+          <li>Gestion des accès du personnel et des visiteurs, en respectant des protocoles de sécurité stricts</li>
+          <li>Rédaction de rapports en temps réel sur les incidents de sécurité</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2023 — Août 2024</span>
+        <div class="tl-role">Port Operations Manager</div>
+        <div class="tl-org">JSK Transport</div>
+        <ul>
+          <li>Recherche et négociation avec les transitaires pour les contrats de transport</li>
+          <li>Gestion et optimisation des opérations portuaires et logistiques</li>
+          <li>Analyse des performances et ajustement des stratégies pour améliorer l'efficacité</li>
+          <li>Supervision des protocoles de sécurité des opérations portuaires</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2020 — 2021</span>
+        <div class="tl-role">Assistant Exécutif (Stage)</div>
+        <div class="tl-org">SAAR Assurance</div>
+        <ul>
+          <li>Prospection active et promotion de produits d'assurance, notamment dans les secteurs industriels et miniers</li>
+          <li>Conception et mise en œuvre de stratégies marketing pour les services de sécurité</li>
+          <li>Gestion des relations clients et suivi des ventes, en mettant l'accent sur la sécurité et la gestion des risques</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competences">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">03</span>
+      <h2>Compétences</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <h3><span class="dot dot-gold"></span>Opérations & business</h3>
+        <div class="tag-row">
+          <span class="tag">Gestion des achats</span>
+          <span class="tag">Négociation de contrats</span>
+          <span class="tag">Approvisionnements</span>
+          <span class="tag">Pack Office</span>
+          <span class="tag">Logiciels de gestion</span>
+          <span class="tag">Communication & collaboration</span>
+        </div>
+      </div>
+      <div class="skill-card tech">
+        <h3><span class="dot dot-teal"></span>Développement & automatisation</h3>
+        <div class="tag-row">
+          <span class="tag">Python</span>
+          <span class="tag">FastAPI</span>
+          <span class="tag">Git & GitHub</span>
+          <span class="tag">Airtable / Softr (No-code)</span>
+          <span class="tag">Ollama</span>
+          <span class="tag">DevOps (en formation)</span>
+          <span class="tag">Agents IA autonomes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets" style="background:var(--paper-hi); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">04</span>
+      <h2>Projets</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="proj-grid reveal">
+      <div class="proj-card">
+        <span class="proj-status"><span class="dot"></span>En lancement</span>
+        <h3>SOMMETECH</h3>
+        <p>ESN que je fonde pour outiller les PME guinéennes : applications métier, automatisation et solutions IA. Offre d'entrée centrée sur la digitalisation CRM et la gestion client.</p>
+      </div>
+      <div class="proj-card">
+        <span class="proj-status"><span class="dot"></span>En cours</span>
+        <h3>Ce portfolio</h3>
+        <p>Site conçu et codé en HTML / CSS / JS, pensé comme une première démonstration publique de mon passage vers le développement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">05</span>
+      <h2>Formation</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="duo-grid reveal">
+      <div>
+        <div class="edu-item">
+          <span class="tl-date mono">2026</span>
+          <h3>No-Code, DevOps & Agents IA autonomes</h3>
+          <p>Trois formations menées en parallèle jusqu'à mi-août 2026 : No-Code Masterclass (Airtable, Softr, Ollama), Bootcamp DevOps, Agents IA autonomes pour l'entreprise.</p>
+        </div>
+        <div class="edu-item">
+          <span class="tl-date mono">2019 — 2022</span>
+          <h3>Licence en Méthodes Appliquées de l'Informatique pour la Gestion des Entreprises (MIAGE)</h3>
+          <p>Université de Labé</p>
+        </div>
+        <div class="edu-item">
+          <span class="tl-date mono">2022 — 2023</span>
+          <h3>Langue Anglaise</h3>
+          <p>Top Accuracy School (TAS), Ghana</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-family:'IBM Plex Mono',monospace; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:6px;">Centres d'intérêt</h3>
+        <div class="interest-row">
+          <span>Action humanitaire</span>
+          <span>Lecture</span>
+          <span>Innovation & technologie</span>
+          <span>Voyages</span>
+          <span>Tendances marketing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-num">06</span>
+      <h2>Contact</h2>
+      <span class="rule"></span>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-info">
+        <p>Une opportunité, un projet à digitaliser, ou simplement envie d'échanger — écrivez-moi.</p>
+        <div class="contact-row"><span class="k">Adresse</span><span>Gbessia, Conakry</span></div>
+        <div class="contact-row"><span class="k">Téléphone</span><a href="tel:+224627838125">+224 627 83 81 25</a></div>
+        <div class="contact-row"><span class="k">Email</span><a href="mailto:sekoukabamsk@gmail.com">sekoukabamsk@gmail.com</a></div>
+        <div class="contact-row"><span class="k">LinkedIn</span><a href="#" id="linkedinLink">à compléter</a></div>
+        <div class="contact-row"><span class="k">GitHub</span><a href="#" id="githubLink">à compléter</a></div>
+      </div>
+      <div>
+        <form id="contactForm" action="https://formspree.io/f/VOTRE_ID" method="POST">
+          <input type="text" name="name" placeholder="Votre nom" required>
+          <input type="email" name="email" placeholder="Votre email" required>
+          <textarea name="message" placeholder="Votre message" required></textarea>
+          <button type="submit">Envoyer le message</button>
+          <span class="form-note">Formulaire connecté via Formspree — remplacez VOTRE_ID par votre endpoint.</span>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Sekou Kaba — Conakry, Guinée</span>
+      <span>Conçu & codé à la main</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Typewriter for manifest "Destination" field
+  const destinations = ["Développement Backend", "Automatisation & IA", "SOMMETECH"];
+  const twEl = document.getElementById('typewriter');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduceMotion) {
+    twEl.textContent = destinations[0];
+  } else {
+    let di = 0, ci = 0, deleting = false;
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    function tick() {
+      const word = destinations[di];
+      if (!deleting) {
+        ci++;
+        twEl.textContent = word.slice(0, ci);
+        if (ci === word.length) { deleting = true; setTimeout(tick, 1400); return; }
+      } else {
+        ci--;
+        twEl.textContent = word.slice(0, ci);
+        if (ci === 0) { deleting = false; di = (di + 1) % destinations.length; }
+      }
+      twEl.appendChild(cursor);
+      setTimeout(tick, deleting ? 40 : 80);
+    }
+    tick();
+  }
+</script>
+
+</body>
+</html>
