@@ -1,0 +1,48 @@
+/* ==========================================================================
+   MOTEUR MATHÉMATIQUE ET PHYSIQUE DES ANIMATIONS CSS3 (ACCÉLÉRATION MATÉRIELLE)
+   ========================================================================== */
+
+/* Animation de fermeture/ouverture 3D du Sceau Kraft */
+.folder-cover.is-opened {
+    transform: perspective(1500px) rotateY(-120deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes fadeInCabinet {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animation de pulsation organique soft pour le tag actif global */
+.animate-pulse {
+    animation: administrativePulse 2s infinite ease-in-out;
+}
+
+@keyframes administrativePulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* Effet d'apparition par balayage latéral rappelant le déploiement d'une feuille */
+.document-page {
+    animation: pageReveal 0.5s cubic-bezier(0.075, 0.82, 0.165, 1) forwards;
+}
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateX(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
