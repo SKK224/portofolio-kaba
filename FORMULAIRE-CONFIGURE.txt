@@ -1,16 +1,10 @@
-FORMULAIRE GOOGLE APPS SCRIPT — CONFIGURÉ
+FORMULAIRE GOOGLE APPS SCRIPT — URL MISE À JOUR
 
-URL intégrée :
-https://script.google.com/macros/s/AKfycbxsElX7XcAIB15MBqDVnBxngzMrGN_1YgQXF2mpdHX8gNNNAa_7D7W3c-WjG0cUYOuZUw/exec
+Nouvelle URL intégrée :
+https://script.google.com/macros/s/AKfycbxOQmtmfronTLaZcGCT0HEcnvTNvlJLCLvRldZTWi4oX6YjW9Omk2vBMpp5t5uiqb7X3g/exec
 
-TEST RECOMMANDÉ
-1. Ouvrez le dossier complet avec Live Server.
-2. Remplissez le formulaire.
-3. Cliquez sur « Envoyer le message ».
-4. Vérifiez la feuille Google Sheets.
-5. Vérifiez Gmail, y compris le dossier Spam.
-
-IMPORTANT
-Le navigateur utilise le mode no-cors, adapté aux applications Web Google Apps Script.
-Le site affiche un succès lorsque la requête a été transmise au service Google.
-Pour confirmer le fonctionnement réel, vérifiez toujours la feuille et l'email lors du premier test.
+TEST
+1. Ouvrez le projet avec Live Server.
+2. Envoyez un message depuis le formulaire.
+3. Vérifiez Google Sheets.
+4. Vérifiez la boîte de réception Gmail, Spam et Promotions.

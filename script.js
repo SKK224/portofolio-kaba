@@ -139,7 +139,7 @@
   $("#assistantForm").addEventListener("submit",e=>{e.preventDefault();send(input.value);input.value=""});
   $$(".quick-prompts button").forEach(b=>b.addEventListener("click",()=>send(b.textContent)));
 
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxsElX7XcAIB15MBqDVnBxngzMrGN_1YgQXF2mpdHX8gNNNAa_7D7W3c-WjG0cUYOuZUw/exec";
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOQmtmfronTLaZcGCT0HEcnvTNvlJLCLvRldZTWi4oX6YjW9Omk2vBMpp5t5uiqb7X3g/exec";
 
   $("#contactForm").addEventListener("submit", async e => {
     e.preventDefault();
