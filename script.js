@@ -355,3 +355,22 @@ if(v42Form){
     setTimeout(()=>{ addGlobalMessage(answer[language],"bot"); addAskAction(answer); },320);
   }, true);
 }
+
+
+// V5.1: close the mobile menu safely during viewport changes
+function closeResponsiveMenu(){
+  document.body.classList.remove("menu-open");
+  const panel = document.getElementById("menuPanel");
+  const button = document.getElementById("menuToggle");
+  if(panel) panel.setAttribute("aria-hidden","true");
+  if(button) button.setAttribute("aria-expanded","false");
+}
+let responsiveResizeTimer;
+window.addEventListener("resize",()=>{
+  clearTimeout(responsiveResizeTimer);
+  responsiveResizeTimer=setTimeout(closeResponsiveMenu,80);
+});
+window.addEventListener("orientationchange",closeResponsiveMenu);
+document.querySelectorAll("#menuPanel a").forEach(link=>{
+  link.addEventListener("click",closeResponsiveMenu);
+});

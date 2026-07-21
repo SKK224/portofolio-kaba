@@ -39,3 +39,11 @@ Ouvrir le dossier avec VS Code puis utiliser Live Server.
 ## Confidentialité
 Les démonstrations doivent uniquement contenir des données fictives.
 Ne jamais publier de rapports internes, identifiants, dossiers réels ou informations confidentielles.
+
+## Correctif V5.1
+- fermeture automatique du menu lors du redimensionnement ;
+- menu totalement invisible lorsqu’il est fermé ;
+- navigation principale réduite à six entrées ;
+- titres Hero adaptés aux largeurs tablette ;
+- ASK SK masqué pendant l’ouverture du menu ;
+- nouveau cache Service Worker pour forcer le chargement du correctif.
