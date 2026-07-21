@@ -1,48 +1,39 @@
-/* ==========================================================================
-   MOTEUR MATHÉMATIQUE ET PHYSIQUE DES ANIMATIONS CSS3 (ACCÉLÉRATION MATÉRIELLE)
-   ========================================================================== */
+@keyframes pulseGlow{
+  0%,100%{box-shadow:0 0 8px rgba(48,214,138,.35)}
+  50%{box-shadow:0 0 24px rgba(48,214,138,.8)}
+}
+.status-dot{animation:pulseGlow 2s infinite}
 
-/* Animation de fermeture/ouverture 3D du Sceau Kraft */
-.folder-cover.is-opened {
-    transform: perspective(1500px) rotateY(-120deg);
-    opacity: 0;
-    pointer-events: none;
+@keyframes scanRotate{
+  from{transform:rotate(0)}
+  to{transform:rotate(360deg)}
+}
+.scan-ring::before{
+  content:"";
+  position:absolute;
+  inset:-10px;
+  border-radius:50%;
+  border-top:2px solid var(--cyan);
+  border-right:2px solid transparent;
+  animation:scanRotate 5s linear infinite;
 }
 
-@keyframes fadeInCabinet {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+@keyframes dashMove{
+  to{stroke-dashoffset:-180}
 }
+.network-line{animation:dashMove 8s linear infinite}
+.network-line.delay-1{animation-delay:-2s}
+.network-line.delay-2{animation-delay:-4s}
+.network-line.delay-3{animation-delay:-6s}
 
-/* Animation de pulsation organique soft pour le tag actif global */
-.animate-pulse {
-    animation: administrativePulse 2s infinite ease-in-out;
+@keyframes corePulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
 }
+.core-center{animation:corePulse 3s ease-in-out infinite}
 
-@keyframes administrativePulse {
-    0% { opacity: 0.6; }
-    50% { opacity: 1; }
-    100% { opacity: 0.6; }
+@keyframes blink{
+  0%,45%{opacity:1}
+  46%,100%{opacity:.2}
 }
-
-/* Effet d'apparition par balayage latéral rappelant le déploiement d'une feuille */
-.document-page {
-    animation: pageReveal 0.5s cubic-bezier(0.075, 0.82, 0.165, 1) forwards;
-}
-
-@keyframes pageReveal {
-    from {
-        opacity: 0;
-        transform: translateX(15px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
+.typing::after{content:"_";animation:blink 1s infinite}

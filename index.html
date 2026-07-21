@@ -1,491 +1,467 @@
 <!DOCTYPE html>
-<html lang="fr" class="no-js">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CONFIDENTIEL | Sekou Kaba - Ingénieur Informatique & Transformation Digitale</title>
-    
-    <!-- SEO Métadonnées Primaires -->
-    <meta name="description" content="Accédez au dossier officiel de Sekou Kaba, Ingénieur Informatique au Ministère de la Fonction Publique de Guinée et Fondateur de GBIS. Expert en transformation digitale africaine.">
-    <meta name="keywords" content="Sekou Kaba, Transformation Digitale, Guinée, Ingénieur Informatique, Fonction Publique, GBIS, DevOps, No-Code, Cloud, Gouvernement Tech">
-    <meta name="author" content="Sekou Kaba">
-    <meta name="robots" content="index, follow">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="profile">
-    <meta property="og:url" content="https://sekoukaba.gov.gn/"> <!-- Remplacer par l'URL finale -->
-    <meta property="og:title" content="DOSSIER CONFIDENTIEL | Sekou Kaba">
-    <meta property="og:description" content="Découvrez le portfolio immersif de l'ingénieur à l'avant-garde de la modernisation technologique en Afrique.">
-    <meta property="og:image" content="assets/images/og-preview.jpg">
-
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="DOSSIER CONFIDENTIEL | Sekou Kaba">
-    <meta name="twitter:description" content="L'expérience numérique retraçant la vision de la transformation digitale en Guinée.">
-    
-    <!-- Préchargement des polices critiques pour éviter le FOIT -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" as="style" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap">
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="animations.css">
-
-    <!-- Schema.org Données Structurées (Personne & Professionnel) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Sekou Kaba",
-      "jobTitle": "Ingénieur Informatique",
-      "worksFor": {
-        "@type": "GovernmentOrganization",
-        "name": "Ministère de la Fonction Publique de la République de Guinée"
-      },
-      "knowsAbout": ["Transformation Digitale", "DevOps", "Cloud Computing", "No-Code", "Intelligence Artificielle"],
-      "nationality": {
-        "@type": "Country",
-        "name": "Guinée"
-      },
-      "founder": {
-        "@type": "Organization",
-        "name": "GBIS"
-      },
-      "url": "https://sekoukaba.gov.gn"
-    }
-    </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sekou Kaba — Ingénieur Informatique & Transformation Digitale</title>
+  <meta name="description" content="Portfolio de Sekou Kaba, ingénieur informatique spécialisé en transformation digitale, développement web, DevOps, No-Code, automatisation et IA.">
+  <meta name="author" content="Sekou Kaba">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sekou Kaba — Digital Command Center">
+  <meta property="og:description" content="Une expérience immersive entre data center, centre de commandement IA et Afrique connectée.">
+  <meta property="og:url" content="https://portfoliokabasekou.netlify.app/">
+  <meta property="og:image" content="assets/images/og-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animations.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Person",
+    "name":"Sekou Kaba",
+    "jobTitle":"Ingénieur Informatique",
+    "worksFor":{"@type":"GovernmentOrganization","name":"Ministère de la Fonction Publique de Guinée"},
+    "knowsAbout":["Transformation digitale","Développement web","DevOps","No-Code","Automatisation","Intelligence artificielle"],
+    "homeLocation":{"@type":"Place","name":"Conakry, Guinée"},
+    "url":"https://portfoliokabasekou.netlify.app/"
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
 
-    <!-- Curseur Personnalisé Haut de Gamme -->
-    <div id="custom-cursor" class="custom-cursor" aria-hidden="true"></div>
-    <div id="custom-cursor-dot" class="custom-cursor-dot" aria-hidden="true"></div>
+  <div class="boot-screen" id="bootScreen" aria-hidden="true">
+    <div class="boot-grid"></div>
+    <div class="boot-panel">
+      <p class="eyebrow mono">GBIS DIGITAL INFRASTRUCTURE</p>
+      <h1>Initialisation du système</h1>
+      <div class="boot-log" id="bootLog" aria-live="polite"></div>
+      <div class="boot-progress"><span id="bootProgress"></span></div>
+      <button id="skipBoot" class="btn btn-ghost">Ignorer l’introduction</button>
+    </div>
+  </div>
 
-    <!-- Filigrane d'Arrière-plan Global -->
-    <div class="bg-watermark" aria-hidden="true">MINISTÈRE DE LA TRANSFORMATION DIGITALE — DOCUMENT SÉCURISÉ</div>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#accueil" aria-label="Accueil Sekou Kaba">
+        <span class="brand-mark">SK</span>
+        <span>
+          <strong>Sekou Kaba</strong>
+          <small>Digital Command Center</small>
+        </span>
+      </a>
 
-    <main class="app-container">
-        
-        <!-- ==================== COUVERTURE DU DOSSIER (ÉTAT INITIAL) ==================== -->
-        <section id="folder-cover" class="folder-cover" aria-labelledby="cover-title">
-            <div class="cover-paper-texture"></div>
-            <div class="vintage-corners"></div>
-            
-            <div class="cover-content">
-                <header class="cover-header">
-                    <p class="republique-guinee">RÉPUBLIQUE DE GUINÉE</p>
-                    <p class="devise-nationale">TRAVAIL - JUSTICE - SOLIDARITÉ</p>
-                    <div class="seal-badge"></div>
-                </header>
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="#profil">Profil</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#lab">Lab IA</a>
+        <a href="#gbis">GBIS</a>
+        <a href="#afrique">Afrique</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-                <div class="main-stamp" role="img" aria-label="Tampon d'état : Confidentiel">CONFIDENTIEL</div>
+      <div class="system-state">
+        <span class="status-dot"></span>
+        <span>SYSTEM ONLINE</span>
+      </div>
 
-                <div class="folder-label-card">
-                    <div class="card-line-decor"></div>
-                    <h1 id="cover-title" class="label-title">DOSSIER ADMINISTRATIF</h1>
-                    <p class="label-subtitle">RÉFÉRENCE DE LA TRANSFORMATION DIGITALE</p>
-                    
-                    <table class="label-meta-table">
-                        <tr>
-                            <th>RÉFÉRENCE :</th>
-                            <td><span class="mono-code">SK-2026-001</span></td>
-                        </tr>
-                        <tr>
-                            <th>AGENT :</th>
-                            <td><strong>SEKOU KABA</strong></td>
-                        </tr>
-                        <tr>
-                            <th>FONCTION :</th>
-                            <td>Ingénieur Informatique</td>
-                        </tr>
-                        <tr>
-                            <th>DIRECTION :</th>
-                            <td>Transformation Digitale</td>
-                        </tr>
-                        <tr>
-                            <th>STATUT :</th>
-                            <td><span class="status-pill animate-pulse">ACTIF</span></td>
-                        </tr>
-                    </table>
+      <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    </header>
 
-                    <div class="barcode-container">
-                        <div class="barcode" aria-hidden="true">||||| | |||| ||| || |||| | ||||| | ||</div>
-                        <p class="barcode-text">SYS.SEC.KABA.2026</p>
-                    </div>
-                </div>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navigation mobile">
+      <a href="#profil">Profil</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#lab">Lab IA</a>
+      <a href="#gbis">GBIS</a>
+      <a href="#afrique">Afrique</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-                <footer class="cover-footer">
-                    <button id="btn-open-folder" class="cta-open-folder" aria-haspopup="true" aria-expanded="false">
-                        <span class="cta-text">BRISER LE SCEAU ET OUVRIR LE DOSSIER</span>
-                        <span class="cta-subtext">Action enregistrée dans les logs d'accès</span>
-                    </button>
-                </footer>
-            </div>
-        </section>
-
-        <!-- ==================== CONTENU DU CLASSEUR OUVERT ==================== -->
-        <div id="workspace-cabinet" class="workspace-cabinet is-hidden">
-            
-            <!-- Onglets de Classeur Latéraux (Navigation Synchrone) -->
-            <nav class="cabinet-tabs" aria-label="Sections du dossier administratif">
-                <button class="binder-tab is-active" data-target="identity" role="tab" aria-selected="true"><span>IDENTITÉ</span></button>
-                <button class="binder-tab" data-target="parcours" role="tab" aria-selected="false"><span>PARCOURS</span></button>
-                <button class="binder-tab" data-target="missions" role="tab" aria-selected="false"><span>MISSIONS</span></button>
-                <button class="binder-tab" data-target="competences" role="tab" aria-selected="false"><span>COMPÉTENCES</span></button>
-                <button class="binder-tab" data-target="projets" role="tab" aria-selected="false"><span>PROJETS (GBIS)</span></button>
-                <button class="binder-tab" data-target="vision" role="tab" aria-selected="false"><span>VISION</span></button>
-                <button class="binder-tab" data-target="contact" role="tab" aria-selected="false"><span>CONTACT</span></button>
-            </nav>
-
-            <!-- Corps principal du document (Feuilles de papier) -->
-            <div class="paper-sheet-container">
-                <div class="paper-grain"></div>
-
-                <!-- 1. SECTION IDENTITÉ -->
-                <section id="identity" class="document-page" role="tabpanel">
-                    <header class="page-internal-header">
-                        <span class="doc-classification">CLASSIFICATION : INT-01 // FICHE AGENT</span>
-                        <div class="page-stamp-draft">APPROUVÉ</div>
-                    </header>
-
-                    <h2 class="page-main-title">Fiche d'Identité Administrative</h2>
-                    <hr class="administrative-divider">
-
-                    <div class="profile-form-grid">
-                        <div class="profile-photo-frame">
-                            <div class="photo-placeholder">
-                                <span>PHOTO OFFICIELLE<br>SEKOU KABA</span>
-                            </div>
-                            <div class="photo-stamp">MINISTÈRE FP</div>
-                        </div>
-
-                        <div class="form-fields-container">
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label>NOM & PRÉNOM</label>
-                                    <div class="field-value">Sekou Kaba</div>
-                                </div>
-                                <div class="form-group">
-                                    <label>NATIONALITÉ</label>
-                                    <div class="field-value">Guinéenne 🇬🇳</div>
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label>CORPS D'AFFECTATION</label>
-                                    <div class="field-value">Ministère de la Fonction Publique</div>
-                                </div>
-                                <div class="form-group">
-                                    <label>FONCTION ACTUELLE</label>
-                                    <div class="field-value">Ingénieur Informatique</div>
-                                </div>
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label>LOCALISATION BASE</label>
-                                    <div class="field-value">Conakry, République de Guinée</div>
-                                </div>
-                                <div class="form-group">
-                                    <label>LANGUES DE TRAVAIL</label>
-                                    <div class="field-value">Français (Courant), Anglais (Technique/Avancé)</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <blockquote class="agent-manifesto">
-                        "L'intégration stratégique des architectures Cloud, des automatisations intelligentes et du No-Code constitue le levier souverain pour propulser l'administration et les entreprises guinéennes dans l'élite technologique de demain."
-                    </blockquote>
-                </section>
-
-                <!-- 2. SECTION PARCOURS -->
-                <section id="parcours" class="document-page is-hidden" role="tabpanel">
-                    <header class="page-internal-header">
-                        <span class="doc-classification">CHRONOLOGIE DES COMPOSANTES // RÉF: PR-02</span>
-                    </header>
-                    <h2 class="page-main-title">Registre du Parcours Académique & Professionnel</h2>
-                    <hr class="administrative-divider">
-
-                    <div class="timeline-administrative">
-                        <div class="timeline-item">
-                          <div class="timeline-date">2026 - PRÉSENT</div>
-                          <div class="timeline-marker"></div>
-                          <div class="timeline-content">
-                            <h3>Fondation & Direction Technique — GBIS</h3>
-                            <p class="timeline-sub">Entreprise Leader de la Transformation Digitale</p>
-                            <p>Création d'une structure dédiée à l'accompagnement des organisations privées et étatiques africaines. Déploiement d'applications métiers agiles, d'architectures Cloud et de systèmes automatisés sur mesure.</p>
-                          </div>
-                        </div>
-
-                        <div class="timeline-item">
-                          <div class="timeline-date">2025 - PRÉSENT</div>
-                          <div class="timeline-marker"></div>
-                          <div class="timeline-content">
-                            <h3>Ingénieur Informatique</h3>
-                            <p class="timeline-sub">Ministère de la Fonction Publique — Administration Publique</p>
-                            <p>Acteur central de la modernisation des infrastructures informatiques d'État, de l'administration système et du déploiement de solutions numériques d'intérêt public.</p>
-                          </div>
-                        </div>
-
-                        <div class="timeline-item">
-                          <div class="timeline-date">CYCLE SPÉCIALISÉ</div>
-                          <div class="timeline-marker"></div>
-                          <div class="timeline-content">
-                            <h3>Immersion Intensive en Langue Anglaise</h3>
-                            <p class="timeline-sub">Compétence Professionnelle Bilingue</p>
-                            <p>Maîtrise complète de la documentation technique, des standards mondiaux de l'ingénierie et des interactions avec les partenaires d'investissements internationaux.</p>
-                          </div>
-                        </div>
-
-                        <div class="timeline-item">
-                          <div class="timeline-date">CURSUS INITIAL</div>
-                          <div class="timeline-marker"></div>
-                          <div class="timeline-content">
-                            <h3>Licence MIAGE</h3>
-                            <p class="timeline-sub">Méthodes Informatiques Appliquées à la Gestion des Entreprises</p>
-                            <p>Socle d'excellence combinant les sciences informatiques pures et la gestion stratégique des architectures d'information en entreprise.</p>
-                          </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3. SECTION MISSIONS -->
-                <section id="missions" class="document-page is-hidden" role="tabpanel">
-                    <header class="page-internal-header">
-                        <span class="doc-classification">FEUILLE DE ROUTE OPÉRATIONNELLE // OP-03</span>
-                    </header>
-                    <h2 class="page-main-title">Ordre de Mission & Responsabilités Régaliennes</h2>
-                    <hr class="administrative-divider">
-
-                    <div class="missions-grid">
-                        <div class="mission-card-box">
-                            <div class="mission-num">01</div>
-                            <h3>Gestion des SI & Infrastructures</h3>
-                            <p>Administration avancée des systèmes Linux et architectures réseaux. Supervision globale des parcs de serveurs assurant la haute disponibilité des services informatiques.</p>
-                        </div>
-                        <div class="mission-card-box">
-                            <div class="mission-num">02</div>
-                            <h3>Transformation Digitale & Déploiement</h3>
-                            <p>Conception et migration des processus physiques vers des solutions logicielles automatisées, réduisant drastiquement les délais de traitement administratifs.</p>
-                        </div>
-                        <div class="mission-card-box">
-                            <div class="mission-num">03</div>
-                            <h3>Cybersécurité & Audit</h3>
-                            <p>Mise en œuvre des politiques de sécurité strictes, protection des bases de données sensibles et résilience face aux menaces d'intrusion.</p>
-                        </div>
-                        <div class="mission-card-box">
-                            <div class="mission-num">04</div>
-                            <h3>Support, Bases de Données & Data</h3>
-                            <p>Architecture, maintenance et optimisation de bases de données relationnelles complexes (MySQL). Support technique de niveau ingénieur et transfert de compétences.</p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 4. SECTION COMPÉTENCES -->
-                <section id="competences" class="document-page is-hidden" role="tabpanel">
-                    <header class="page-internal-header">
-                        <span class="doc-classification">MATRICE DES COMPÉTENCES VALIDÉES // TECH-04</span>
-                    </header>
-                    <h2 class="page-main-title">Grille d'Évaluation Technique Arbitrée</h2>
-                    <hr class="administrative-divider">
-
-                    <div class="skills-matrix-layout">
-                        <div class="matrix-column">
-                            <h3>DÉVELOPPEMENT CORE & DATA</h3>
-                            
-                            <div class="skill-eval-row">
-                                <span class="skill-name">JavaScript (ES6) / PHP</span>
-                                <div class="gauge-outer"><div class="gauge-inner" style="width: 90%;"></div></div>
-                            </div>
-                            <div class="skill-eval-row">
-                                <span class="skill-name">HTML5 / CSS3 / Web Standards</span>
-                                <div class="gauge-outer"><div class="gauge-inner" style="width: 95%;"></div></div>
-                            </div>
-                            <div class="skill-eval-row">
-                                <span class="skill-name">Bases de Données (MySQL / PHP)</span>
-                                <div class="gauge-outer"><div class="gauge-inner" style="width: 88%;"></div></div>
-                            </div>
-                            <div class="skill-eval-row">
-                                <span class="skill-name">Power BI & Business Intelligence</span>
-                                <div class="gauge-outer"><div class="gauge-inner" style="width: 85%;"></div></div>
-                            </div>
-                        </div>
-
-                        <div class="matrix-column">
-                            <h3>ARCHITECTURE, CLOUD & DISRUPTIVE TECH</h3>
-                            
-                            <div class="skill-eval-row">
-                                <span class="skill-name">Linux / Docker / DevOps</span>
-                                <div class="gauge-outer"><div class="gauge-inner" style="width: 87%;"></div></div>
-                            </div>
-                            <div class="skill-eval-row">
-                                <span class="skill-name">No-Code & Automatisation Avancée</span>
-                                <div class="gauge-outer"><div class="gauge-inner" style="width: 92%;"></div></div>
-                            </div>
-                            <div class="skill-eval-row">
-                                <span class="skill-name">Intégration d'IA & LLM</span>
-                                <div class="gauge-outer"><div class="gauge-inner" style="width: 90%;"></div></div>
-                            </div>
-                            <div class="skill-eval-row">
-                                <span class="skill-name">Stratégie de Transformation Digitale</span>
-                                <div class="gauge-outer"><div class="gauge-inner" style="width: 95%;"></div></div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 5. SECTION PROJETS -->
-                <section id="projets" class="document-page is-hidden" role="tabpanel">
-                    <header class="page-internal-header">
-                        <span class="doc-classification">ARCHIVES SÉCURISÉES DE PROJETS // PRJ-05</span>
-                    </header>
-                    <h2 class="page-main-title">Index des Sous-Dossiers Applicatifs & Opérationnels</h2>
-                    <hr class="administrative-divider">
-
-                    <div class="subfolders-grid">
-                        <!-- Projet 01 -->
-                        <div class="subfolder-item-card">
-                            <div class="subfolder-tab-header">DOSSIER 001</div>
-                            <div class="subfolder-body">
-                                <h3>GBIS — Écosystème Global</h3>
-                                <p class="project-tags">Transformation Digitale • Cloud • IA • App Métiers</p>
-                                <p class="project-desc">Structure technologique haut de gamme conçue pour propulser les organisations publiques et privées africaines vers la souveraineté numérique.</p>
-                                <span class="folder-status-badge stamp-dev">EN DÉVELOPPEMENT</span>
-                            </div>
-                        </div>
-
-                        <!-- Projet 02 -->
-                        <div class="subfolder-item-card">
-                            <div class="subfolder-tab-header">DOSSIER 002</div>
-                            <div class="subfolder-body">
-                                <h3>Solutions RH Institutionnelles</h3>
-                                <p class="project-tags">Gestion des Effectifs • Optimisation • PHP</p>
-                                <p class="project-desc">Systèmes de suivi de carrières et d'évaluation du personnel adaptés aux contraintes réglementaires et structurelles des administrations.</p>
-                                <span class="folder-status-badge stamp-prod">DÉPLOYÉ</span>
-                            </div>
-                        </div>
-
-                        <!-- Projet 03 -->
-                        <div class="subfolder-item-card">
-                            <div class="subfolder-tab-header">DOSSIER 003</div>
-                            <div class="subfolder-body">
-                                <h3>Plateformes No-Code Agro-Industrielles</h3>
-                                <p class="project-tags">Automations • Make • Supabase</p>
-                                <p class="project-desc">Applications agiles ultra-rapides interconnectant les flux de production réels et les tableaux de bord de direction décisionnelle.</p>
-                                <span class="folder-status-badge stamp-prod">DÉPLOYÉ</span>
-                            </div>
-                        </div>
-
-                        <!-- Projet 04 -->
-                        <div class="subfolder-item-card">
-                            <div class="subfolder-tab-header">DOSSIER 004</div>
-                            <div class="subfolder-body">
-                                <h3>Portails de Modernisation Émargeant</h3>
-                                <p class="project-tags">Solutions Gouvernementales • Sécurité</p>
-                                <p class="project-desc">Maquettes et pilotes d'architectures numériques résilientes destinées à faciliter la transparence et la fluidité citoyenne.</p>
-                                <span class="folder-status-badge stamp-plan">PILOTE</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 6. SECTION VISION -->
-                <section id="vision" class="document-page is-hidden" role="tabpanel">
-                    <header class="page-internal-header">
-                        <span class="doc-classification">ORIENTATION STRATÉGIQUE MAJEURE // VIS-2035</span>
-                    </header>
-                    <h2 class="page-main-title">Vision Stratégique de Souveraineté Numérique</h2>
-                    <hr class="administrative-divider">
-
-                    <p class="vision-manifesto-text">
-                        "Contribuer à la modernisation de la Guinée grâce à des solutions numériques innovantes, sécurisées et accessibles, en accompagnant les administrations publiques, les entreprises et les organisations africaines dans leur transformation digitale."
-                    </p>
-
-                    <h3 class="vision-sub-title">Plan Linéaire de Croissance Macro-Numérique</h3>
-                    
-                    <div class="vision-roadmap-linear">
-                        <div class="roadmap-checkpoint">
-                            <div class="checkpoint-year">2026</div>
-                            <div class="checkpoint-text">Lancement officiel et ancrage de la structure <strong>GBIS</strong> sur le marché national.</div>
-                        </div>
-                        <div class="roadmap-checkpoint">
-                            <div class="checkpoint-year">2027</div>
-                            <div class="checkpoint-text">Accompagnement critique de 20 comptes corporatifs majeurs et PME stratégiques.</div>
-                        </div>
-                        <div class="roadmap-checkpoint">
-                            <div class="checkpoint-year">2028</div>
-                            <div class="checkpoint-text">Déploiement d'automations d'envergure au sein de 100 entreprises d'Afrique de l'Ouest.</div>
-                        </div>
-                        <div class="roadmap-checkpoint">
-                            <div class="checkpoint-year">2030</div>
-                            <div class="checkpoint-text">Positionnement de GBIS comme leader incontesté de l'écosystème Tech en Guinée.</div>
-                        </div>
-                        <div class="roadmap-checkpoint">
-                            <div class="checkpoint-year">2035</div>
-                            <div class="checkpoint-text">Référence incontournable de la transformation digitale et panafricaine.</div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 7. SECTION CONTACT -->
-                <section id="contact" class="document-page is-hidden" role="tabpanel">
-                    <header class="page-internal-header">
-                        <span class="doc-classification">COMMUNICATION ET CANAUX PROTOCOLAIRES // CON-07</span>
-                    </header>
-                    <h2 class="page-main-title">Formulaire de Liaison Officiel</h2>
-                    <hr class="administrative-divider">
-
-                    <div class="contact-dual-layout">
-                        <div class="contact-channels-list">
-                            <h3>COORDONNÉES DE L'AGENT</h3>
-                            <ul class="channels-ul">
-                                <li><strong>LOCALISATION :</strong> Direction de la Transformation Digitale, Conakry, Guinée</li>
-                                <li><strong>TÉLÉPHONE :</strong> +224 [Votre Numéro Officiel]</li>
-                                <li><strong>EMAIL DE LIAISON :</strong> contact@sekoukaba.gov.gn</li>
-                                <li><strong>RESEAUX NUMÉRIQUES :</strong> 
-                                    <br><a href="#" class="protocol-link" target="_blank" rel="noopener">LinkedIn / Professional Profile</a>
-                                    <br><a href="#" class="protocol-link" target="_blank" rel="noopener">GitHub / Source Codes Repository</a>
-                                </li>
-                            </ul>
-                            
-                            <div class="official-stamp-footer">
-                                SECRETAIRE TECH — ACCORD NUMÉRIQUE DE PREMIER ORDRE
-                            </div>
-                        </div>
-
-                        <!-- Formulaire interconnecté Formspree pour la gestion de leads de haut niveau -->
-                        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="administrative-form">
-                            <div class="form-field-block">
-                                <label for="sender-identity">VOTRE NOM ET ENTITÉ CORPORATIVE / MINISTÉRIELLE *</label>
-                                <input type="text" id="sender-identity" name="name" required placeholder="Ex: Directeur des Systèmes d'Information - SOGUIPAMI">
-                            </div>
-                            
-                            <div class="form-field-block">
-                                <label for="sender-email">ADRESSE SÉCURISÉE DE RENTRÉE (EMAIL) *</label>
-                                <input type="email" id="sender-email" name="_replyto" required placeholder="Ex: direction@ministere.gov.gn">
-                            </div>
-
-                            <div class="form-field-block">
-                                <label for="form-subject">OBJET STRATÉGIQUE DE LA REQUÊTE</label>
-                                <input type="text" id="form-subject" name="subject" placeholder="Ex: Partenariat de Transformation Digitale / Audit Cloud">
-                            </div>
-
-                            <div class="form-field-block">
-                                <label for="form-message">COMMUNIQUÉ / DESCRIPTIF DU PROJET *</label>
-                                <textarea id="form-message" name="message" rows="5" required placeholder="Veuillez formuler ici votre besoin d'infrastructure, de développement ou de vision stratégique..."></textarea>
-                            </div>
-
-                            <input type="hidden" name="_subject" value="Nouvelle Requête Protocolaire depuis Portfolio Immersif">
-                            <button type="submit" class="form-submit-btn">TRANSMETTRE LA SÉISINE TECHNIQUE</button>
-                        </form>
-                    </div>
-                </section>
-
-            </div>
+    <main id="main">
+      <section class="hero" id="accueil">
+        <div class="data-center-bg" aria-hidden="true">
+          <div class="server-wall server-wall-left"></div>
+          <div class="server-wall server-wall-right"></div>
+          <div class="light-path"></div>
         </div>
+
+        <div class="hero-content container">
+          <div class="hero-copy reveal">
+            <p class="eyebrow mono">IDENTITÉ NUMÉRIQUE DÉTECTÉE</p>
+            <h1><span>Sekou Kaba</span><br>Ingénieur informatique</h1>
+            <p class="hero-lead">Je conçois des systèmes numériques, des applications métiers et des solutions d’automatisation pour accélérer la transformation digitale des organisations africaines.</p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#profil">Explorer le centre de commandement</a>
+              <a class="btn btn-secondary" href="#contact">Contacter Sekou</a>
+            </div>
+
+            <div class="hero-metrics">
+              <div><span class="metric-label mono">LOCALISATION</span><strong>Conakry, Guinée</strong></div>
+              <div><span class="metric-label mono">STATUT</span><strong>Disponible pour collaborations</strong></div>
+              <div><span class="metric-label mono">VISION</span><strong>Afrique numérique</strong></div>
+            </div>
+          </div>
+
+          <div class="hero-console reveal">
+            <div class="console-head">
+              <span>NODE_SK_001</span>
+              <span class="console-lights"><i></i><i></i><i></i></span>
+            </div>
+            <div class="console-body">
+              <div class="profile-scan">
+                <div class="scan-ring"></div>
+                <div class="avatar-placeholder">
+                  <span>SK</span>
+                  <small>PHOTO À REMPLACER</small>
+                </div>
+              </div>
+              <div class="console-data mono">
+                <p><span>ROLE</span> IT ENGINEER</p>
+                <p><span>SECTOR</span> PUBLIC SERVICE</p>
+                <p><span>FOCUS</span> DIGITAL TRANSFORMATION</p>
+                <p><span>VENTURE</span> GBIS</p>
+                <p><span>LANG</span> FR / EN</p>
+              </div>
+              <div class="mini-grid">
+                <div><span>DEVOPS</span><b>ACTIVE</b></div>
+                <div><span>AI LAB</span><b>ONLINE</b></div>
+                <div><span>NO-CODE</span><b>READY</b></div>
+                <div><span>DATA</span><b>SYNCED</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section command-section" id="profil">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow mono">MODULE 01 / PROFIL</p>
+            <h2>Opérateur principal du système</h2>
+            <p>Un profil hybride au croisement du service public, de la technologie, de la gestion et de l’entrepreneuriat numérique.</p>
+          </div>
+
+          <div class="profile-grid">
+            <article class="panel reveal">
+              <div class="panel-label mono">IDENTITÉ</div>
+              <dl class="identity-list">
+                <div><dt>Nom</dt><dd>Sekou Kaba</dd></div>
+                <div><dt>Fonction</dt><dd>Ingénieur Informatique</dd></div>
+                <div><dt>Organisation</dt><dd>Ministère de la Fonction Publique</dd></div>
+                <div><dt>Base</dt><dd>Conakry, Guinée</dd></div>
+                <div><dt>Langues</dt><dd>Français, Anglais</dd></div>
+              </dl>
+            </article>
+
+            <article class="panel panel-highlight reveal">
+              <div class="panel-label mono">MISSION</div>
+              <h3>Transformer les processus en systèmes numériques utiles.</h3>
+              <p>Je combine développement web, bases de données, déploiement, automatisation, No-Code, Business Intelligence et intelligence artificielle pour construire des solutions adaptées aux réalités des organisations africaines.</p>
+            </article>
+
+            <article class="panel reveal">
+              <div class="panel-label mono">DOMAINES</div>
+              <div class="tag-cloud">
+                <span>Transformation digitale</span><span>Applications métiers</span><span>DevOps</span><span>Docker</span><span>Linux</span><span>MySQL</span><span>Power BI</span><span>No-Code</span><span>IA</span><span>WordPress</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="parcours">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow mono">MODULE 02 / PARCOURS</p>
+            <h2>Journal des missions</h2>
+            <p>Chaque étape a renforcé une compétence : technologie, gestion, leadership, communication ou exécution opérationnelle.</p>
+          </div>
+
+          <div class="mission-log">
+            <article class="log-item reveal">
+              <span class="log-code mono">MISSION 01</span>
+              <div class="log-marker"></div>
+              <div><h3>Licence MIAGE</h3><p>Méthodes Informatiques Appliquées à la Gestion des Entreprises.</p><span class="log-status">VALIDÉE</span></div>
+            </article>
+            <article class="log-item reveal">
+              <span class="log-code mono">MISSION 02</span>
+              <div class="log-marker"></div>
+              <div><h3>Immersion intensive en anglais au Ghana</h3><p>Renforcement de la communication professionnelle et de l’accès à la documentation technique internationale.</p><span class="log-status">VALIDÉE</span></div>
+            </article>
+            <article class="log-item reveal">
+              <span class="log-code mono">MISSION 03</span>
+              <div class="log-marker"></div>
+              <div><h3>Expériences opérationnelles</h3><p>Gestion, logistique, sécurité, service client, coordination terrain et environnement international.</p><span class="log-status">VALIDÉE</span></div>
+            </article>
+            <article class="log-item reveal">
+              <span class="log-code mono">MISSION 04</span>
+              <div class="log-marker"></div>
+              <div><h3>Ingénieur informatique — Fonction publique</h3><p>Contribution à la gestion des systèmes d’information et à l’amélioration des services numériques.</p><span class="log-status active">ACTIVE</span></div>
+            </article>
+            <article class="log-item reveal">
+              <span class="log-code mono">MISSION 05</span>
+              <div class="log-marker"></div>
+              <div><h3>Construction de GBIS</h3><p>Développement progressif d’une entreprise de logiciels et de transformation digitale pour les organisations africaines.</p><span class="log-status active">EN COURS</span></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section command-section" id="competences">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow mono">MODULE 03 / COMPÉTENCES</p>
+            <h2>Matrice technique</h2>
+            <p>Des compétences structurées en systèmes, avec des niveaux présentés de façon honnête et évolutive.</p>
+          </div>
+
+          <div class="systems-grid">
+            <article class="system-card reveal">
+              <div class="system-card-head"><span>01</span><h3>Développement</h3></div>
+              <ul>
+                <li><span>HTML5 / CSS3</span><b>OPÉRATIONNEL</b></li>
+                <li><span>JavaScript</span><b>INTERMÉDIAIRE</b></li>
+                <li><span>PHP / MySQL</span><b>INTERMÉDIAIRE</b></li>
+                <li><span>C# / .NET</span><b>EN PROGRESSION</b></li>
+                <li><span>React / Angular</span><b>EN PROGRESSION</b></li>
+              </ul>
+            </article>
+
+            <article class="system-card reveal">
+              <div class="system-card-head"><span>02</span><h3>Data & BI</h3></div>
+              <ul>
+                <li><span>MySQL</span><b>OPÉRATIONNEL</b></li>
+                <li><span>Modélisation de données</span><b>INTERMÉDIAIRE</b></li>
+                <li><span>Power BI</span><b>INTERMÉDIAIRE</b></li>
+                <li><span>Tableaux de bord</span><b>OPÉRATIONNEL</b></li>
+              </ul>
+            </article>
+
+            <article class="system-card reveal">
+              <div class="system-card-head"><span>03</span><h3>Infrastructure</h3></div>
+              <ul>
+                <li><span>Git / GitHub</span><b>OPÉRATIONNEL</b></li>
+                <li><span>Linux</span><b>EN PROGRESSION</b></li>
+                <li><span>Docker</span><b>EN PROGRESSION</b></li>
+                <li><span>VMware</span><b>EN PROGRESSION</b></li>
+                <li><span>DevOps</span><b>EN PROGRESSION</b></li>
+              </ul>
+            </article>
+
+            <article class="system-card reveal">
+              <div class="system-card-head"><span>04</span><h3>Automatisation & IA</h3></div>
+              <ul>
+                <li><span>Airtable / Softr</span><b>OPÉRATIONNEL</b></li>
+                <li><span>Applications métiers</span><b>OPÉRATIONNEL</b></li>
+                <li><span>Automatisation</span><b>EN PROGRESSION</b></li>
+                <li><span>Agents IA / LLM</span><b>EXPÉRIMENTAL</b></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="projets">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow mono">MODULE 04 / PROJETS</p>
+            <h2>Modules actifs</h2>
+            <p>Des projets présentés avec transparence : prototype, expérimentation ou construction en cours.</p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card reveal">
+              <div class="project-visual visual-gbis"><span>GBIS</span></div>
+              <div class="project-content">
+                <div class="project-meta mono"><span>MODULE 001</span><span>EN CONSTRUCTION</span></div>
+                <h3>GBIS — Guinea Business Innovation Solutions</h3>
+                <p>Entreprise technologique orientée applications métiers, transformation digitale, automatisation, IA et déploiement.</p>
+                <div class="project-tags"><span>Business</span><span>Digital</span><span>AI</span><span>Cloud</span></div>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-visual visual-crm"><span>CRM</span></div>
+              <div class="project-content">
+                <div class="project-meta mono"><span>MODULE 002</span><span>PROTOTYPE</span></div>
+                <h3>CRM métier No-Code</h3>
+                <p>Application de gestion commerciale et de suivi client construite avec Airtable et Softr.</p>
+                <div class="project-tags"><span>Airtable</span><span>Softr</span><span>No-Code</span></div>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-visual visual-devops"><span>DEVOPS</span></div>
+              <div class="project-content">
+                <div class="project-meta mono"><span>MODULE 003</span><span>DÉMONSTRATION</span></div>
+                <h3>Pipeline de déploiement</h3>
+                <p>Expérimentation de mise en production avec Git, Docker, serveur local et automatisation.</p>
+                <div class="project-tags"><span>Git</span><span>Docker</span><span>Linux</span></div>
+              </div>
+            </article>
+
+            <article class="project-card reveal">
+              <div class="project-visual visual-ai"><span>AI AGENT</span></div>
+              <div class="project-content">
+                <div class="project-meta mono"><span>MODULE 004</span><span>EXPÉRIMENTAL</span></div>
+                <h3>Agent IA métier</h3>
+                <p>Assistant intelligent destiné à analyser des informations, répondre à des questions et automatiser certaines tâches.</p>
+                <div class="project-tags"><span>LLM</span><span>Automation</span><span>AI</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section command-section" id="lab">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow mono">MODULE 05 / AI COMMAND LAB</p>
+            <h2>Laboratoire d’expérimentation IA</h2>
+            <p>Un espace consacré aux assistants, automatisations et interfaces intelligentes pour les métiers.</p>
+          </div>
+
+          <div class="lab-layout">
+            <div class="terminal reveal" role="region" aria-label="Simulation de terminal IA">
+              <div class="terminal-head">
+                <span>ai-command-lab.sh</span>
+                <span class="console-lights"><i></i><i></i><i></i></span>
+              </div>
+              <div class="terminal-body mono" id="terminalOutput">
+                <p><span class="prompt">$</span> system status</p>
+                <p class="success">AI CORE ONLINE</p>
+                <p><span class="prompt">$</span> load modules</p>
+                <p>assistant-rh ........ READY</p>
+                <p>document-summary .... READY</p>
+                <p>workflow-engine ...... TESTING</p>
+                <p>airtable-connector ... READY</p>
+                <p><span class="prompt">$</span> <span class="typing">awaiting instruction...</span></p>
+              </div>
+            </div>
+
+            <div class="lab-cards">
+              <article class="mini-panel reveal"><span>01</span><h3>Assistant RH</h3><p>Réponses guidées, recherche documentaire et support aux processus internes.</p></article>
+              <article class="mini-panel reveal"><span>02</span><h3>Résumé de documents</h3><p>Extraction et synthèse rapide d’informations importantes.</p></article>
+              <article class="mini-panel reveal"><span>03</span><h3>Automatisation métier</h3><p>Déclenchement de tâches répétitives et mise à jour de bases de données.</p></article>
+              <article class="mini-panel reveal"><span>04</span><h3>Rapports intelligents</h3><p>Génération assistée de comptes rendus et tableaux de suivi.</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section gbis-section" id="gbis">
+        <div class="container gbis-layout">
+          <div class="section-heading reveal">
+            <p class="eyebrow mono">MODULE 06 / GBIS</p>
+            <h2>Guinea Business Innovation Solutions</h2>
+            <p class="gbis-slogan">Des solutions intelligentes pour les entreprises africaines.</p>
+          </div>
+
+          <div class="gbis-core reveal">
+            <div class="core-ring ring-one"></div>
+            <div class="core-ring ring-two"></div>
+            <div class="core-center">GBIS</div>
+            <div class="core-node node-1">Applications métiers</div>
+            <div class="core-node node-2">Automatisation</div>
+            <div class="core-node node-3">Intelligence artificielle</div>
+            <div class="core-node node-4">Business Intelligence</div>
+            <div class="core-node node-5">Infrastructure</div>
+            <div class="core-node node-6">Transformation digitale</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section map-section" id="afrique">
+        <div class="container">
+          <div class="section-heading reveal">
+            <p class="eyebrow mono">MODULE 07 / AFRIQUE CONNECTÉE</p>
+            <h2>Une vision qui part de la Guinée</h2>
+            <p>La carte représente une feuille de route et une ambition à long terme, pas des résultats déjà atteints.</p>
+          </div>
+
+          <div class="map-layout">
+            <div class="africa-map reveal" aria-label="Carte stylisée de l’Afrique">
+              <svg viewBox="0 0 700 700" role="img" aria-labelledby="africaTitle africaDesc">
+                <title id="africaTitle">Carte stylisée de l’Afrique connectée</title>
+                <desc id="africaDesc">La Guinée est mise en évidence comme point de départ de GBIS.</desc>
+                <path class="africa-shape" d="M296 66c65-15 139 9 180 61 32 39 37 86 70 121 28 30 80 42 91 82 11 39-24 72-56 97-33 26-62 60-69 102-9 56-8 126-59 157-39 24-89 0-114-37-27-40-37-88-66-127-27-36-74-56-104-90-26-30-39-73-23-109 12-27 40-44 55-69 18-30 13-68 25-101 12-34 34-70 70-87z"/>
+                <circle class="map-node guinea-node" cx="194" cy="316" r="10" tabindex="0">
+                  <title>Guinée — point de départ de GBIS</title>
+                </circle>
+                <circle class="map-node" cx="290" cy="290" r="6"></circle>
+                <circle class="map-node" cx="380" cy="270" r="6"></circle>
+                <circle class="map-node" cx="455" cy="360" r="6"></circle>
+                <circle class="map-node" cx="415" cy="485" r="6"></circle>
+                <path class="network-line" d="M194 316 Q255 270 290 290"/>
+                <path class="network-line delay-1" d="M194 316 Q330 210 380 270"/>
+                <path class="network-line delay-2" d="M194 316 Q370 330 455 360"/>
+                <path class="network-line delay-3" d="M194 316 Q300 455 415 485"/>
+                <text x="142" y="345" class="map-label">GUINÉE</text>
+              </svg>
+              <div class="map-tooltip">
+                <strong>Conakry</strong>
+                <span>Point de départ de GBIS</span>
+              </div>
+            </div>
+
+            <div class="roadmap reveal">
+              <article><span>2026</span><div><h3>Lancement de GBIS</h3><p>Structuration de l’offre et premiers prototypes.</p></div></article>
+              <article><span>2027</span><div><h3>Premiers clients professionnels</h3><p>Accompagnement de PME et organisations locales.</p></div></article>
+              <article><span>2028</span><div><h3>Afrique de l’Ouest</h3><p>Premières collaborations régionales envisagées.</p></div></article>
+              <article><span>2030</span><div><h3>Référence guinéenne</h3><p>Positionnement national renforcé.</p></div></article>
+              <article><span>2035</span><div><h3>Impact panafricain</h3><p>Vision d’expansion à long terme.</p></div></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-shell">
+            <div class="contact-copy reveal">
+              <p class="eyebrow mono">CANAL SÉCURISÉ</p>
+              <h2>Initialiser une connexion</h2>
+              <p>Pour une collaboration, un projet numérique, une opportunité professionnelle ou un partenariat autour de GBIS.</p>
+              <div class="contact-info">
+                <p><span>Email</span><strong>À renseigner</strong></p>
+                <p><span>Téléphone</span><strong>À renseigner</strong></p>
+                <p><span>LinkedIn</span><strong>À renseigner</strong></p>
+                <p><span>GitHub</span><strong>À renseigner</strong></p>
+                <p><span>Localisation</span><strong>Conakry, Guinée</strong></p>
+              </div>
+            </div>
+
+            <form class="contact-form reveal" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <label>Nom<input type="text" name="name" required></label>
+              <label>Email<input type="email" name="email" required></label>
+              <label>Organisation<input type="text" name="organisation"></label>
+              <label>Objet<input type="text" name="subject"></label>
+              <label>Message<textarea name="message" rows="6" required></textarea></label>
+              <button class="btn btn-primary" type="submit">Envoyer la transmission</button>
+              <p class="form-note mono">Remplace YOUR_FORM_ID dans index.html pour activer Formspree.</p>
+            </form>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Script d'orchestration dynamique -->
-    <script src="script.js"></script>
+    <footer class="footer">
+      <div class="container">
+        <span>© 2026 Sekou Kaba</span>
+        <span class="mono">DIGITAL COMMAND CENTER / VERSION 1.0</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

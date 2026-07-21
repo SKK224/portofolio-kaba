@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfoliokabasekou.netlify.app/sitemap.xml
