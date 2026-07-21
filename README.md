@@ -1,58 +1,24 @@
-# Sekou Kaba Digital Experience
+# Sekou Kaba — Portfolio V3.0
 
-Portfolio moderne, clair et compréhensible par tous.
+## Fonctionnalités
+- Design premium entièrement repensé
+- Animations au défilement et effets 3D subtils
+- Mode clair / sombre
+- Version française / anglaise
+- Trois études de cas interactives
+- Journal avec articles en fenêtres modales
+- Assistant portfolio local
+- Formulaire de contact via l'application email
+- PWA et cache hors ligne
+- Responsive mobile, tablette et ordinateur
 
-## Contenu
+## Lancer le site
+Ouvrez le dossier complet dans VS Code, puis utilisez Live Server.
 
-- Accueil avec photo professionnelle
-- À propos
-- Compétences
-- Parcours
-- Projets
-- Présentation complète de GBIS
-- Feuille de route
-- Contact Gmail + Google Sheets
-- Responsive
-- Animations sobres
-- SEO de base
-- Accessibilité
+## Personnalisation nécessaire
+1. Remplacer `contact@sekoukaba.com` par votre véritable email.
+2. Ajouter votre lien LinkedIn.
+3. Placer votre CV sous `assets/documents/sekou-kaba-cv.pdf`.
+4. Mettre à jour les liens et résultats de projets lorsqu'ils existent réellement.
 
-## Fichiers
-
-- `index.html`
-- `style.css`
-- `animations.css`
-- `script.js`
-- `google-apps-script/Code.gs`
-- `INSTALLATION.md`
-- `robots.txt`
-- `sitemap.xml`
-- `assets/images/`
-- `assets/documents/`
-
-## Avant publication
-
-Dans `index.html`, remplace :
-
-- `TON_EMAIL@gmail.com`
-- les liens LinkedIn et GitHub
-- le domaine canonique si nécessaire
-
-Dans `script.js`, remplace :
-
-```javascript
-const GOOGLE_SCRIPT_URL = "COLLE_ICI_TON_URL_GOOGLE_APPS_SCRIPT";
-```
-
-Dans `google-apps-script/Code.gs`, remplace :
-
-```javascript
-const OWNER_EMAIL = "TON_ADRESSE_GMAIL@gmail.com";
-```
-
-## Déploiement Netlify
-
-Aucune commande de build.
-
-- Build command : vide
-- Publish directory : `/`
+Les études de cas actuelles sont clairement présentées comme des prototypes ou projets en construction.

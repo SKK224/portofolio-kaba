@@ -1,1 +1,1 @@
-Ajoute ici ton CV PDF et renomme-le sekou-kaba-cv.pdf pour activer le bouton de téléchargement.
+Placez ici votre CV sous le nom : sekou-kaba-cv.pdf
