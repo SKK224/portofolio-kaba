@@ -1,24 +1,41 @@
-# Sekou Kaba — Portfolio V3.0
+# Portfolio Sekou Kaba — V5
 
-## Fonctionnalités
-- Design premium entièrement repensé
-- Animations au défilement et effets 3D subtils
-- Mode clair / sombre
-- Version française / anglaise
-- Trois études de cas interactives
-- Journal avec articles en fenêtres modales
-- Assistant portfolio local
-- Formulaire de contact via l'application email
-- PWA et cache hors ligne
-- Responsive mobile, tablette et ordinateur
+## Orientation
+La V5 transforme le portfolio en une identité numérique premium :
+- positionnement clair : applications métiers, automatisation et data ;
+- design inspiré des sites de produits numériques modernes ;
+- vraies photos professionnelles intégrées ;
+- identité GBIS renforcée ;
+- ASK SK avec photo de profil ;
+- responsive mobile, iPad/tablette et ordinateur ;
+- trois études de cas principales ;
+- mode clair/sombre, français/anglais, PWA et SEO.
 
-## Lancer le site
-Ouvrez le dossier complet dans VS Code, puis utilisez Live Server.
+## Pages principales
+- `index.html`
+- `about.html`
+- `projects.html`
+- `services.html`
+- `gbis.html`
+- `contact.html`
 
-## Personnalisation nécessaire
-1. Remplacer `contact@sekoukaba.com` par votre véritable email.
-2. Ajouter votre lien LinkedIn.
-3. Placer votre CV sous `assets/documents/sekou-kaba-cv.pdf`.
-4. Mettre à jour les liens et résultats de projets lorsqu'ils existent réellement.
+## Photos intégrées
+- portrait principal en costume bleu ;
+- photo vision devant la fenêtre ;
+- portrait studio ;
+- photo de travail en costume rose ;
+- logo et affiche GBIS.
 
-Les études de cas actuelles sont clairement présentées comme des prototypes ou projets en construction.
+## Lancer localement
+Ouvrir le dossier avec VS Code puis utiliser Live Server.
+
+## Déploiement
+1. Publier le dossier sur GitHub.
+2. Connecter le dépôt à Netlify.
+3. Vérifier le formulaire Google Apps Script.
+4. Remplacer le domaine temporaire du sitemap.
+5. Configurer Google Analytics et Search Console.
+
+## Confidentialité
+Les démonstrations doivent uniquement contenir des données fictives.
+Ne jamais publier de rapports internes, identifiants, dossiers réels ou informations confidentielles.

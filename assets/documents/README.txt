@@ -1,1 +1,1 @@
-Placez ici votre CV sous le nom : sekou-kaba-cv.pdf
+Ajoutez ici votre CV sous le nom : sekou-kaba-cv.pdf

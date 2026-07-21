@@ -2,254 +2,216 @@
 <html lang="fr" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Sekou Kaba — Digital Product Builder</title>
-  <meta name="description" content="Portfolio de Sekou Kaba : applications métiers, transformation digitale, DevOps, data et intelligence artificielle.">
-  <meta name="theme-color" content="#08111f">
-  <meta property="og:title" content="Sekou Kaba — Digital Product Builder">
-  <meta property="og:description" content="Des solutions numériques conçues pour les organisations africaines.">
-  <meta property="og:image" content="assets/images/sekou-office.jpg">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Portfolio V5 — Sekou Kaba</title>
+  <meta name="description" content="Portfolio de Sekou Kaba : applications métiers, automatisation, data et GBIS.">
+  <meta name="theme-color" content="#07111f">
+  <meta property="og:title" content="Accueil — Sekou Kaba">
+  <meta property="og:description" content="Portfolio de Sekou Kaba : technologie, applications métiers, data, DevOps et GBIS.">
+  <meta property="og:image" content="assets/images/sekou-office.webp">
   <link rel="icon" href="assets/images/gbis-icon.jpg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
+
+  <!-- Google Search Console: replace CONTENT with your verification token -->
+  <meta name="google-site-verification" content="CONTENT">
+  <!-- Google Analytics is disabled until a real Measurement ID is added in analytics-config.js -->
+  <script defer src="analytics-config.js"></script>
+
 </head>
-<body>
-  <a class="skip-link" href="#main">Aller au contenu</a>
-  <div class="noise"></div>
-  <div class="cursor-glow" id="cursorGlow"></div>
-  <div class="progress" id="progress"></div>
-
-  <header class="header" id="header">
-    <a class="brand" href="#home" aria-label="Accueil">
-      <img src="assets/images/gbis-icon.jpg" alt="">
-      <span><b>Sekou Kaba</b><small>Digital Product Builder</small></span>
-    </a>
-
-    <nav class="nav" id="nav">
-      <a href="#work" data-fr="Projets" data-en="Work">Projets</a>
-      <a href="#about" data-fr="Profil" data-en="About">Profil</a>
-      <a href="#gbis">GBIS</a>
-      <a href="#journal" data-fr="Journal" data-en="Journal">Journal</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="header-actions">
-      <button class="icon-btn" id="langBtn" aria-label="Changer la langue">EN</button>
-      <button class="icon-btn" id="themeBtn" aria-label="Changer le thème">◐</button>
-      <a class="pill-btn compact" href="assets/documents/sekou-kaba-cv.pdf" download data-fr="Télécharger le CV" data-en="Download CV">Télécharger le CV</a>
-      <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
+<body data-page="index.html">
+  
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div class="page-progress" id="pageProgress"></div>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Accueil">
+    <img src="assets/images/gbis-icon.jpg" alt="">
+    <span><b>Sekou Kaba</b><small>Digital Product Builder</small></span>
+  </a>
+  <nav class="desktop-nav" aria-label="Navigation principale"><a class="nav-link active" href="index.html" data-fr="Accueil" data-en="Home">Accueil</a>
+<a class="nav-link " href="about.html" data-fr="Profil" data-en="About">Profil</a>
+<a class="nav-link " href="experience.html" data-fr="Expériences" data-en="Experience">Expériences</a>
+<a class="nav-link " href="projects.html" data-fr="Projets" data-en="Projects">Projets</a>
+<a class="nav-link " href="skills.html" data-fr="Compétences" data-en="Skills">Compétences</a>
+<a class="nav-link " href="services.html" data-fr="Services" data-en="Services">Services</a>
+<a class="nav-link " href="gbis.html" data-fr="GBIS" data-en="GBIS">GBIS</a>
+<a class="nav-link " href="journal.html" data-fr="Journal" data-en="Journal">Journal</a>
+<a class="nav-link " href="assistant.html" data-fr="ASK SK" data-en="ASK SK">ASK SK</a>
+<a class="nav-link " href="contact.html" data-fr="Contact" data-en="Contact">Contact</a></nav>
+  <div class="header-actions">
+    <button class="icon-button" id="langToggle" aria-label="Changer la langue">EN</button>
+    <button class="icon-button" id="themeToggle" aria-label="Changer le thème">◐</button>
+    <button class="menu-button" id="menuToggle" aria-label="Ouvrir le menu"><span></span><span></span></button>
+  </div>
+</header>
+<div class="menu-panel" id="menuPanel" aria-hidden="true">
+  <div class="menu-panel-inner">
+    <p class="eyebrow">NAVIGATION</p>
+    <nav><a class="nav-link active" href="index.html" data-fr="Accueil" data-en="Home">Accueil</a>
+<a class="nav-link " href="about.html" data-fr="Profil" data-en="About">Profil</a>
+<a class="nav-link " href="experience.html" data-fr="Expériences" data-en="Experience">Expériences</a>
+<a class="nav-link " href="projects.html" data-fr="Projets" data-en="Projects">Projets</a>
+<a class="nav-link " href="skills.html" data-fr="Compétences" data-en="Skills">Compétences</a>
+<a class="nav-link " href="services.html" data-fr="Services" data-en="Services">Services</a>
+<a class="nav-link " href="gbis.html" data-fr="GBIS" data-en="GBIS">GBIS</a>
+<a class="nav-link " href="journal.html" data-fr="Journal" data-en="Journal">Journal</a>
+<a class="nav-link " href="assistant.html" data-fr="ASK SK" data-en="ASK SK">ASK SK</a>
+<a class="nav-link " href="contact.html" data-fr="Contact" data-en="Contact">Contact</a></nav>
+    <div class="menu-card">
+      <p data-fr="Un projet numérique en tête ?" data-en="Have a digital project in mind?">Un projet numérique en tête ?</p>
+      <a class="button button-primary" href="contact.html" data-fr="Parlons-en" data-en="Let's talk">Parlons-en</a>
     </div>
-  </header>
+  </div>
+</div>
+<nav class="mobile-bottom-nav" aria-label="Navigation mobile"><a class="mobile-nav-link active" href="index.html"><span>⌂</span><small data-fr="Accueil" data-en="Home">Accueil</small></a>
+<a class="mobile-nav-link " href="projects.html"><span>◫</span><small data-fr="Projets" data-en="Projects">Projets</small></a>
+<a class="mobile-nav-link " href="gbis.html"><span>G</span><small data-fr="GBIS" data-en="GBIS">GBIS</small></a>
+<a class="mobile-nav-link " href="contact.html"><span>✉</span><small data-fr="Contact" data-en="Contact">Contact</small></a></nav>
 
   <main id="main">
-    <section class="hero" id="home">
-      <div class="hero-grid-bg"></div>
-      <div class="hero-copy">
-        <div class="availability reveal">
-          <span></span>
-          <b data-fr="Disponible pour collaborations" data-en="Available for collaborations">Disponible pour collaborations</b>
-        </div>
-        <p class="kicker reveal">SEKOU KABA · CONAKRY, GUINÉE</p>
-        <h1 class="reveal">
-          <span data-fr="Je transforme les" data-en="I turn">Je transforme les</span>
-          <em data-fr="problèmes métiers" data-en="business problems">problèmes métiers</em>
-          <span data-fr="en produits numériques." data-en="into digital products.">en produits numériques.</span>
-        </h1>
-        <p class="hero-lead reveal" data-fr="Ingénieur informatique, profil MIAGE et fondateur de GBIS. Je conçois des applications métiers, des systèmes de données et des expériences numériques adaptées aux réalités des organisations africaines." data-en="Computer engineer, MIAGE graduate and founder of GBIS. I design business applications, data systems and digital experiences adapted to African organisations.">
-          Ingénieur informatique, profil MIAGE et fondateur de GBIS. Je conçois des applications métiers, des systèmes de données et des expériences numériques adaptées aux réalités des organisations africaines.
-        </p>
-        <div class="hero-actions reveal">
-          <a class="pill-btn" href="#work" data-fr="Explorer mes projets" data-en="Explore my work">Explorer mes projets</a>
-          <button class="text-btn" data-open-case="clientflow"><span data-fr="Voir une étude de cas" data-en="View a case study">Voir une étude de cas</span> ↗</button>
-        </div>
-        <div class="hero-meta reveal">
-          <div><small data-fr="Expertise" data-en="Expertise">Expertise</small><b>Product · Data · DevOps · AI</b></div>
-          <div><small data-fr="Mission" data-en="Mission">Mission</small><b data-fr="Numériser les organisations" data-en="Digitise organisations">Numériser les organisations</b></div>
-        </div>
-      </div>
-
-      <div class="hero-visual reveal">
-        <div class="portrait-shell tilt">
-          <img src="assets/images/sekou-office.jpg" alt="Sekou Kaba dans son espace de travail">
-          <div class="portrait-overlay"></div>
-          <div class="portrait-label">
-            <span>01</span>
-            <p data-fr="Stratégie, technologie et impact." data-en="Strategy, technology and impact.">Stratégie, technologie et impact.</p>
-          </div>
-        </div>
-        <div class="floating-ui float-a">
-          <small>GBIS / SYSTEM</small><b>Digital Africa</b><i></i>
-        </div>
-        <div class="floating-ui float-b">
-          <small data-fr="APPROCHE" data-en="APPROACH">APPROCHE</small><b data-fr="Comprendre → Construire" data-en="Understand → Build">Comprendre → Construire</b>
-        </div>
-      </div>
-
-      <div class="scroll-cue"><span></span><small>SCROLL</small></div>
-    </section>
-
-    <section class="signal-bar" aria-label="Technologies">
-      <div class="signal-track">
-        <span>HTML / CSS / JAVASCRIPT</span><i></i><span>APPLICATIONS MÉTIERS</span><i></i><span>DATA & BI</span><i></i><span>DOCKER & DEVOPS</span><i></i><span>AGENTS IA</span><i></i><span>NO-CODE</span><i></i>
-        <span>HTML / CSS / JAVASCRIPT</span><i></i><span>APPLICATIONS MÉTIERS</span><i></i><span>DATA & BI</span><i></i><span>DOCKER & DEVOPS</span><i></i><span>AGENTS IA</span><i></i><span>NO-CODE</span><i></i>
-      </div>
-    </section>
-
-    <section class="section work" id="work">
-      <div class="section-head reveal">
-        <div><p class="kicker">01 / SELECTED WORK</p><h2 data-fr="Des projets pensés comme de vrais produits." data-en="Projects designed as real products.">Des projets pensés comme de vrais produits.</h2></div>
-        <p data-fr="Chaque étude de cas explique le contexte, le problème, la solution, les choix techniques et les résultats attendus." data-en="Each case study explains the context, problem, solution, technical decisions and expected outcomes.">Chaque étude de cas explique le contexte, le problème, la solution, les choix techniques et les résultats attendus.</p>
-      </div>
-
-      <div class="projects">
-        <article class="project project-featured reveal" data-open-case="clientflow">
-          <div class="project-visual crm-ui">
-            <div class="mock-window">
-              <div class="mock-top"><span></span><span></span><span></span><b>GBIS ClientFlow</b></div>
-              <div class="mock-body">
-                <aside><strong>G</strong><i></i><i></i><i></i><i></i></aside>
-                <div class="mock-main">
-                  <div class="mock-title"><div><small>TABLEAU DE BORD</small><b>Bonjour Sekou 👋</b></div><button>+ Nouveau client</button></div>
-                  <div class="metric-row"><div><small>Clients actifs</small><b>128</b><em>+12%</em></div><div><small>Opportunités</small><b>34</b><em>+8%</em></div><div><small>Revenu prévu</small><b>84M</b><em>GNF</em></div></div>
-                  <div class="chart"><span style="--h:35%"></span><span style="--h:52%"></span><span style="--h:44%"></span><span style="--h:72%"></span><span style="--h:63%"></span><span style="--h:86%"></span><span style="--h:78%"></span></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="project-info">
-            <div><p class="project-index">01 / APPLICATION MÉTIER</p><h3>GBIS ClientFlow</h3></div>
-            <p data-fr="Un CRM léger pour aider les PME à centraliser les clients, suivre les opportunités et organiser les relances." data-en="A lightweight CRM helping SMEs centralise customers, track opportunities and organise follow-ups.">Un CRM léger pour aider les PME à centraliser les clients, suivre les opportunités et organiser les relances.</p>
-            <ul><li>Product design</li><li>JavaScript</li><li>LocalStorage</li><li>Responsive</li></ul>
-            <button class="case-link"><span data-fr="Ouvrir l’étude de cas" data-en="Open case study">Ouvrir l’étude de cas</span> ↗</button>
-          </div>
-        </article>
-
-        <div class="project-pair">
-          <article class="project reveal" data-open-case="dashboard">
-            <div class="project-visual data-ui">
-              <div class="data-card"><small>PERFORMANCE</small><b>+24.8%</b><span></span></div>
-              <div class="donut"><div><b>78%</b><small>OBJECTIF</small></div></div>
-              <div class="bars"><i style="--v:45%"></i><i style="--v:70%"></i><i style="--v:55%"></i><i style="--v:88%"></i><i style="--v:74%"></i></div>
-            </div>
-            <div class="project-info"><p class="project-index">02 / DATA & BI</p><h3>Business Pulse</h3><p data-fr="Tableau de bord décisionnel pour suivre ventes, opérations et indicateurs critiques." data-en="Decision dashboard for sales, operations and critical indicators.">Tableau de bord décisionnel pour suivre ventes, opérations et indicateurs critiques.</p><button class="case-link">Case study ↗</button></div>
-          </article>
-
-          <article class="project reveal" data-open-case="agent">
-            <div class="project-visual agent-ui">
-              <div class="agent-core"><span></span><b>AI</b></div>
-              <div class="agent-message m1">Analyser le rapport</div><div class="agent-message m2">Créer le résumé</div><div class="agent-message m3">Proposer 3 actions</div>
-            </div>
-            <div class="project-info"><p class="project-index">03 / INTELLIGENCE ARTIFICIELLE</p><h3>GBIS Copilot</h3><p data-fr="Assistant métier expérimental pour analyser des informations et guider les prochaines actions." data-en="Experimental business assistant for analysing information and guiding next actions.">Assistant métier expérimental pour analyser des informations et guider les prochaines actions.</p><button class="case-link">Case study ↗</button></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section about" id="about">
-      <div class="about-sticky reveal">
-        <p class="kicker">02 / PROFILE</p>
-        <h2 data-fr="Un profil hybride entre informatique, gestion et terrain." data-en="A hybrid profile across technology, management and operations.">Un profil hybride entre informatique, gestion et terrain.</h2>
-        <img src="assets/images/sekou-gbis.jpg" alt="Sekou Kaba portant un polo GBIS">
-      </div>
-      <div class="about-content">
-        <article class="manifesto reveal">
-          <span>01</span><div><h3 data-fr="Comprendre avant de coder" data-en="Understand before coding">Comprendre avant de coder</h3><p data-fr="Une bonne solution commence par une compréhension précise du processus, des utilisateurs et des contraintes." data-en="A good solution begins with a precise understanding of processes, users and constraints.">Une bonne solution commence par une compréhension précise du processus, des utilisateurs et des contraintes.</p></div>
-        </article>
-        <article class="manifesto reveal">
-          <span>02</span><div><h3 data-fr="Relier technique et métier" data-en="Connect technology and business">Relier technique et métier</h3><p data-fr="Ma formation MIAGE me permet de penser la technologie comme un levier d’organisation et de performance." data-en="My MIAGE background helps me approach technology as an organisational and performance lever.">Ma formation MIAGE me permet de penser la technologie comme un levier d’organisation et de performance.</p></div>
-        </article>
-        <article class="manifesto reveal">
-          <span>03</span><div><h3 data-fr="Construire pour le contexte africain" data-en="Build for African contexts">Construire pour le contexte africain</h3><p data-fr="Je recherche des solutions utiles, accessibles, maintenables et adaptées aux réalités locales." data-en="I seek useful, accessible, maintainable solutions adapted to local realities.">Je recherche des solutions utiles, accessibles, maintenables et adaptées aux réalités locales.</p></div>
-        </article>
-        <div class="skill-cloud reveal">
-          <span>Product thinking</span><span>Web development</span><span>Business analysis</span><span>Databases</span><span>DevOps</span><span>Docker</span><span>Power BI</span><span>No-Code</span><span>AI agents</span><span>English / French</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="section gbis" id="gbis">
-      <div class="gbis-card reveal">
-        <div class="gbis-brand">
-          <img src="assets/images/gbis-horizontal.jpg" alt="Logo GBIS">
-          <p class="kicker">GUINEA BUSINESS INNOVATION SOLUTIONS</p>
-        </div>
-        <div class="gbis-statement">
-          <h2 data-fr="Des logiciels africains, conçus pour les besoins africains." data-en="African software designed for African needs.">Des logiciels africains, conçus pour les besoins africains.</h2>
-          <p data-fr="GBIS est une vision entrepreneuriale en construction : créer des applications métiers, automatiser les processus et accompagner la transformation digitale des entreprises et institutions." data-en="GBIS is an entrepreneurial vision in progress: building business applications, automating processes and supporting digital transformation.">GBIS est une vision entrepreneuriale en construction : créer des applications métiers, automatiser les processus et accompagner la transformation digitale des entreprises et institutions.</p>
-          <div class="gbis-pillars"><span>Business software</span><span>Automation</span><span>Data</span><span>AI</span></div>
-        </div>
-        <div class="gbis-orbit"><div class="orbit-center">G</div><i></i><i></i><i></i></div>
-      </div>
-    </section>
-
-    <section class="section dashboard" id="dashboard">
-      <div class="section-head reveal">
-        <div><p class="kicker">03 / NOW</p><h2 data-fr="Mon tableau de bord de progression." data-en="My progress dashboard.">Mon tableau de bord de progression.</h2></div>
-        <p data-fr="Une lecture honnête de ce que je consolide aujourd’hui et de ce que je prépare pour demain." data-en="An honest view of what I am consolidating today and preparing for tomorrow.">Une lecture honnête de ce que je consolide aujourd’hui et de ce que je prépare pour demain.</p>
-      </div>
-      <div class="dashboard-grid">
-        <article class="dash-card reveal"><small>FOCUS 01</small><h3>DevOps</h3><div class="level"><span style="--w:72%"></span></div><p>Docker · Linux · CI/CD · Deployment</p></article>
-        <article class="dash-card reveal"><small>FOCUS 02</small><h3>AI Agents</h3><div class="level"><span style="--w:58%"></span></div><p>LLM · Workflows · Automation · Ollama</p></article>
-        <article class="dash-card reveal"><small>FOCUS 03</small><h3>Business Apps</h3><div class="level"><span style="--w:80%"></span></div><p>Airtable · Softr · Databases · UX</p></article>
-        <article class="dash-card quote-card reveal"><blockquote data-fr="La technologie n’a de valeur que lorsqu’elle résout un problème réel." data-en="Technology only has value when it solves a real problem.">La technologie n’a de valeur que lorsqu’elle résout un problème réel.</blockquote><span>— Ma philosophie</span></article>
-      </div>
-    </section>
-
-    <section class="section journal" id="journal">
-      <div class="section-head reveal">
-        <div><p class="kicker">04 / JOURNAL</p><h2 data-fr="Réflexions et apprentissages." data-en="Ideas and learning notes.">Réflexions et apprentissages.</h2></div>
-      </div>
-      <div class="journal-grid">
-        <article class="post reveal"><small>PRODUCT · 6 MIN</small><h3 data-fr="Pourquoi une application métier doit commencer par le processus" data-en="Why a business application must start with the process">Pourquoi une application métier doit commencer par le processus</h3><p data-fr="Avant les écrans, il faut comprendre les acteurs, les données et les décisions." data-en="Before screens, understand people, data and decisions.">Avant les écrans, il faut comprendre les acteurs, les données et les décisions.</p><button data-open-article="process">Lire l’article ↗</button></article>
-        <article class="post reveal"><small>DEVOPS · 5 MIN</small><h3 data-fr="Du code à la production : les étapes que je consolide" data-en="From code to production: the steps I am consolidating">Du code à la production : les étapes que je consolide</h3><p data-fr="Versionner, conteneuriser, tester, automatiser et surveiller." data-en="Version, containerise, test, automate and monitor.">Versionner, conteneuriser, tester, automatiser et surveiller.</p><button data-open-article="devops">Lire l’article ↗</button></article>
-        <article class="post reveal"><small>AFRICA · 7 MIN</small><h3 data-fr="Construire des logiciels adaptés aux réalités locales" data-en="Building software adapted to local realities">Construire des logiciels adaptés aux réalités locales</h3><p data-fr="Connectivité, simplicité, coût, accompagnement et maintenance sont des choix produit." data-en="Connectivity, simplicity, cost, support and maintenance are product choices.">Connectivité, simplicité, coût, accompagnement et maintenance sont des choix produit.</p><button data-open-article="africa">Lire l’article ↗</button></article>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <div class="contact-copy reveal">
-        <p class="kicker">05 / CONTACT</p>
-        <h2 data-fr="Construisons quelque chose d’utile." data-en="Let’s build something useful.">Construisons quelque chose d’utile.</h2>
-        <p data-fr="Projet, collaboration, opportunité professionnelle ou échange autour de la transformation digitale." data-en="Project, collaboration, professional opportunity or conversation about digital transformation.">Projet, collaboration, opportunité professionnelle ou échange autour de la transformation digitale.</p>
-        <a href="mailto:contact@sekoukaba.com">contact@sekoukaba.com ↗</a>
-      </div>
-      <form class="contact-form reveal" id="contactForm">
-        <label><span data-fr="Votre nom" data-en="Your name">Votre nom</span><input name="name" required autocomplete="name"></label>
-        <label><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
-        <label><span data-fr="Sujet" data-en="Subject">Sujet</span><select name="subject"><option>Collaboration</option><option>Projet digital</option><option>Recrutement</option><option>GBIS</option></select></label>
-        <label><span>Message</span><textarea name="message" rows="4" required></textarea></label>
-        <button class="pill-btn" type="submit" data-fr="Envoyer le message" data-en="Send message">Envoyer le message</button>
-        <p class="form-status" id="formStatus"></p>
-      </form>
-    </section>
-  </main>
-
-  <footer>
-    <div><a class="brand footer-brand" href="#home"><img src="assets/images/gbis-icon.jpg" alt=""><span><b>Sekou Kaba</b><small>Digital Product Builder</small></span></a><p data-fr="Conakry, Guinée · Disponible à distance" data-en="Conakry, Guinea · Available remotely">Conakry, Guinée · Disponible à distance</p></div>
-    <div><small>NAVIGATION</small><a href="#work">Work</a><a href="#about">Profile</a><a href="#gbis">GBIS</a><a href="#contact">Contact</a></div>
-    <div><small>SOCIAL</small><a href="https://github.com/SKK224/portofolio-kaba" target="_blank" rel="noopener">GitHub ↗</a><a href="#" aria-label="Lien LinkedIn à compléter">LinkedIn ↗</a><a href="mailto:contact@sekoukaba.com">Email ↗</a></div>
-    <div class="footer-year"><b>2026</b><span>V3.0</span></div>
-  </footer>
-
-  <button class="assistant-launch" id="assistantLaunch" aria-label="Ouvrir l’assistant"><span></span>ASK SK</button>
-  <aside class="assistant" id="assistant" aria-hidden="true">
-    <div class="assistant-head"><div><span></span><b>SK Portfolio Assistant</b></div><button id="assistantClose">×</button></div>
-    <div class="assistant-body" id="assistantBody">
-      <div class="bot-msg" data-fr="Bonjour ! Posez-moi une question sur Sekou, ses compétences ou GBIS." data-en="Hello! Ask me about Sekou, his skills or GBIS.">Bonjour ! Posez-moi une question sur Sekou, ses compétences ou GBIS.</div>
-      <div class="quick-prompts"><button>Ses compétences</button><button>GBIS</button><button>Disponibilité</button></div>
+<section class="v5-hero section-shell">
+  <div class="v5-hero-copy">
+    <div class="v5-kicker"><span></span><b>SEKOU KABA</b><em>MIAGE · PRODUITS NUMÉRIQUES · GBIS</em></div>
+    <h1 data-fr="Transformer les besoins métiers en solutions numériques utiles." data-en="Turning business needs into useful digital solutions.">Transformer les besoins métiers en solutions numériques utiles.</h1>
+    <p class="lead" data-fr="Je conçois des applications métiers, automatise les processus et crée des tableaux de bord pour aider les organisations à travailler plus simplement." data-en="I design business applications, automate processes and build dashboards to help organisations work more simply.">Je conçois des applications métiers, automatise les processus et crée des tableaux de bord pour aider les organisations à travailler plus simplement.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="projects.html" data-fr="Explorer les projets" data-en="Explore projects">Explorer les projets</a>
+      <a class="button button-ghost" href="contact.html" data-fr="Parler de votre besoin" data-en="Discuss your need">Parler de votre besoin</a>
+      <a class="button button-link" href="assets/documents/sekou-kaba-cv.pdf" download data-fr="Télécharger le CV" data-en="Download CV">Télécharger le CV ↓</a>
     </div>
-    <form class="assistant-form" id="assistantForm"><input id="assistantInput" placeholder="Votre question…" autocomplete="off"><button>↑</button></form>
-  </aside>
+    <div class="v5-trust-row">
+      <div><b>Applications métiers</b><span>CRM · École · Opérations</span></div>
+      <div><b>Data</b><span>Excel · Dashboards · Reporting</span></div>
+      <div><b>Transformation</b><span>Processus · Automatisation · Déploiement</span></div>
+    </div>
+  </div>
+  <div class="v5-hero-media">
+    <div class="v5-portrait-frame">
+      <img src="assets/images/sekou-blue-suit.webp" alt="Sekou Kaba en tenue professionnelle">
+    </div>
+    <div class="v5-floating-card v5-floating-top"><span>VISION</span><b>Créer des solutions africaines pour les réalités africaines.</b></div>
+    <div class="v5-floating-card v5-floating-bottom"><span>DISPONIBILITÉ</span><b>Projets · Collaboration · Opportunités</b></div>
+  </div>
+</section>
 
-  <dialog class="case-modal" id="caseModal">
-    <button class="modal-close" data-close-modal>×</button>
-    <div id="caseContent"></div>
-  </dialog>
+<section class="v5-marquee">
+  <div>APPLICATIONS MÉTIERS · AUTOMATISATION · DATA · TRANSFORMATION DIGITALE · GBIS · APPLICATIONS MÉTIERS · AUTOMATISATION · DATA · TRANSFORMATION DIGITALE · GBIS</div>
+</section>
 
-  <dialog class="article-modal" id="articleModal">
-    <button class="modal-close" data-close-article>×</button>
-    <article id="articleContent"></article>
-  </dialog>
+<section class="section-shell v5-section">
+  <div class="v5-section-head">
+    <p class="eyebrow">01 / EXPERTISE</p>
+    <h2 data-fr="Trois domaines. Une seule ambition : simplifier le travail." data-en="Three areas. One ambition: simplify work.">Trois domaines. Une seule ambition : simplifier le travail.</h2>
+  </div>
+  <div class="v5-service-grid">
+    <article class="v5-service-card reveal"><span>01</span><h3>Applications métiers</h3><p>CRM, gestion scolaire, suivi des opérations, formulaires internes et outils de pilotage.</p><a href="services.html">Découvrir →</a></article>
+    <article class="v5-service-card reveal"><span>02</span><h3>Automatisation</h3><p>Réduction des tâches répétitives, notifications, collecte de données et workflows.</p><a href="services.html">Découvrir →</a></article>
+    <article class="v5-service-card reveal"><span>03</span><h3>Business Intelligence</h3><p>Tableaux de bord, reporting, indicateurs et visualisation des performances.</p><a href="services.html">Découvrir →</a></article>
+  </div>
+</section>
+
+<section class="section-shell v5-section">
+  <div class="v5-section-head split">
+    <div><p class="eyebrow">02 / ÉTUDES DE CAS</p><h2 data-fr="Des prototypes construits autour de problèmes réels." data-en="Prototypes built around real problems.">Des prototypes construits autour de problèmes réels.</h2></div>
+    <a class="button button-ghost" href="projects.html">Voir tous les projets</a>
+  </div>
+  <div class="v5-project-grid">
+    <a class="v5-project-card reveal" href="schoolflow.html">
+      <div class="v5-project-visual schoolflow"><span>SchoolFlow</span><div class="mini-panel"><b>248</b><small>ÉLÈVES</small></div><div class="mini-list"><i></i><i></i><i></i></div></div>
+      <div class="v5-project-copy"><span>EDTECH</span><h3>SchoolFlow</h3><p>Unifier élèves, paiements, notes, absences et rôles dans une seule application.</p><strong>Voir l’étude de cas →</strong></div>
+    </a>
+    <a class="v5-project-card reveal" href="clientflow.html">
+      <div class="v5-project-visual clientflow"><span>ClientFlow</span><div class="pipeline"><i></i><i></i><i></i></div></div>
+      <div class="v5-project-copy"><span>CRM</span><h3>GBIS ClientFlow</h3><p>Centraliser prospects, clients, opportunités et prochaines actions.</p><strong>Voir l’étude de cas →</strong></div>
+    </a>
+    <a class="v5-project-card reveal" href="operations-pulse.html">
+      <div class="v5-project-visual ops"><span>Operations Pulse</span><div class="bars"><i></i><i></i><i></i><i></i></div></div>
+      <div class="v5-project-copy"><span>OPERATIONS</span><h3>Operations Pulse</h3><p>Suivre incidents, responsables, délais et indicateurs opérationnels.</p><strong>Voir l’étude de cas →</strong></div>
+    </a>
+  </div>
+</section>
+
+<section class="section-shell v5-story">
+  <div class="v5-story-image"><img loading="lazy" src="assets/images/sekou-vision.webp" alt="Sekou Kaba observant l'extérieur"></div>
+  <div class="v5-story-copy">
+    <p class="eyebrow">03 / MA MÉTHODE</p>
+    <h2 data-fr="Observer avant de construire." data-en="Observe before building.">Observer avant de construire.</h2>
+    <p data-fr="Mon parcours dans l’administration, la logistique, les opérations et la relation client m’a appris qu’une bonne solution commence toujours par une compréhension précise du terrain." data-en="My background in administration, logistics, operations and customer service taught me that a good solution always starts with a precise understanding of the field.">Mon parcours dans l’administration, la logistique, les opérations et la relation client m’a appris qu’une bonne solution commence toujours par une compréhension précise du terrain.</p>
+    <ol><li><b>Comprendre</b><span>Identifier les irritants et les utilisateurs.</span></li><li><b>Prototyper</b><span>Créer une première version simple à tester.</span></li><li><b>Améliorer</b><span>Mesurer, corriger et faire évoluer.</span></li></ol>
+    <a class="button button-primary" href="about.html">Découvrir mon parcours</a>
+  </div>
+</section>
+
+<section class="v5-gbis section-shell">
+  <div class="v5-gbis-brand">
+    <img loading="lazy" src="assets/images/gbis-icon.webp" alt="Logo GBIS">
+    <div><span>GUINÉE BI SOLUTION</span><b>Des solutions intelligentes pour les entreprises africaines.</b></div>
+  </div>
+  <div class="v5-gbis-copy">
+    <p class="eyebrow">04 / GBIS</p>
+    <h2 data-fr="Simplifier. Automatiser. Innover." data-en="Simplify. Automate. Innovate.">Simplifier. Automatiser. Innover.</h2>
+    <p data-fr="GBIS est en phase de conception et de prototypage. La vision est de créer des logiciels métiers accessibles, pensés pour les besoins concrets des organisations africaines." data-en="GBIS is in a design and prototyping phase. The vision is to create accessible business software built around the concrete needs of African organisations.">GBIS est en phase de conception et de prototypage. La vision est de créer des logiciels métiers accessibles, pensés pour les besoins concrets des organisations africaines.</p>
+    <a class="button button-primary" href="gbis.html">Découvrir GBIS</a>
+  </div>
+</section>
+
+<section class="section-shell v5-contact-cta">
+  <div><p class="eyebrow">05 / CONTACT</p><h2 data-fr="Un processus manuel vous ralentit ?" data-en="Is a manual process slowing you down?">Un processus manuel vous ralentit ?</h2><p>Transformons-le en solution simple, claire et utile.</p></div>
+  <a class="button button-primary" href="contact.html">Démarrer une discussion</a>
+</section>
+</main>
+  
+
+<div class="asksk-widget" id="askskWidget">
+  <button class="asksk-launcher" id="askskLauncher" aria-label="Ouvrir ASK SK" aria-expanded="false">
+    <span class="asksk-launcher-avatar"><img src="assets/images/sekou-avatar.webp" alt=""></span>
+    <span class="asksk-launcher-text" data-fr="ASK SK" data-en="ASK SK">ASK SK</span>
+    <span class="asksk-notification-dot"></span>
+  </button>
+
+  <section class="asksk-popup" id="askskPopup" aria-hidden="true" aria-label="Assistant ASK SK">
+    <div class="asksk-popup-head">
+      <div class="assistant-avatar"><img src="assets/images/sekou-avatar.webp" alt=""></div>
+      <div>
+        <b>ASK SK</b>
+        <small data-fr="Guide du portfolio" data-en="Portfolio guide">Guide du portfolio</small>
+      </div>
+      <span class="online-dot"></span>
+      <button class="asksk-close" id="askskClose" aria-label="Fermer ASK SK">×</button>
+    </div>
+
+    <div class="asksk-popup-messages" id="askskPopupMessages">
+      <div class="chat-message bot" data-fr="Bonjour 👋 Posez-moi une question sur Sekou Kaba, ses compétences, ses projets, ses services ou GBIS." data-en="Hello 👋 Ask me about Sekou Kaba, his skills, projects, services or GBIS.">
+        Bonjour 👋 Posez-moi une question sur Sekou Kaba, ses compétences, ses projets, ses services ou GBIS.
+      </div>
+    </div>
+
+    <div class="asksk-popup-quick">
+      <button data-global-question="profile" data-fr="Profil" data-en="Profile">Profil</button>
+      <button data-global-question="projects" data-fr="Projets" data-en="Projects">Projets</button>
+      <button data-global-question="services" data-fr="Services" data-en="Services">Services</button>
+      <button data-global-question="gbis">GBIS</button>
+    </div>
+
+    <form class="asksk-popup-form" id="askskPopupForm">
+      <input id="askskPopupInput" type="text" autocomplete="off" placeholder="Écrivez votre question…">
+      <button type="submit" aria-label="Envoyer">↑</button>
+    </form>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div>
+    <img loading="lazy" decoding="async" src="assets/images/gbis-horizontal.webp" alt="GBIS">
+    <p data-fr="Technologie, gestion et transformation digitale." data-en="Technology, management and digital transformation.">Technologie, gestion et transformation digitale.</p>
+  </div>
+  <div class="footer-links">
+    <a href="projects.html" data-fr="Projets" data-en="Projects">Projets</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a><a href="resources.html" data-fr="Ressources" data-en="Resources">Ressources</a><a href="demo.html" data-fr="Démos" data-en="Demos">Démos</a>
+  </div>
+  <small>© 2026 Sekou Kaba · Conakry, Guinée</small>
+</footer>
 
   <script src="script.js"></script>
 </body>

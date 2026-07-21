@@ -1,184 +1,357 @@
-(() => {
-  const $ = (s, root=document) => root.querySelector(s);
-  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-  const html = document.documentElement;
-  let language = localStorage.getItem("sk-lang") || "fr";
 
-  const applyLanguage = () => {
-    html.lang = language;
-    $$("[data-fr][data-en]").forEach(el => el.textContent = el.dataset[language]);
-    $("#langBtn").textContent = language === "fr" ? "EN" : "FR";
-  };
-  applyLanguage();
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const root=document.documentElement;
+let language=localStorage.getItem("sk-lang")||"fr";
+let theme=localStorage.getItem("sk-theme")||"light";
 
-  $("#langBtn").addEventListener("click", () => {
-    language = language === "fr" ? "en" : "fr";
-    localStorage.setItem("sk-lang", language);
-    applyLanguage();
-  });
+function applyTheme(){
+  root.dataset.theme=theme;
+  $("#themeToggle").textContent=theme==="light"?"◐":"☀";
+  localStorage.setItem("sk-theme",theme);
+}
+function applyLanguage(){
+  root.lang=language;
+  $$("[data-fr][data-en]").forEach(el=>el.textContent=el.dataset[language]);
+  $("#langToggle").textContent=language==="fr"?"EN":"FR";
+  const input=$("#chatInput");
+  if(input) input.placeholder=language==="fr"?"Écrivez votre question…":"Type your question…";
+  localStorage.setItem("sk-lang",language);
+}
+applyTheme(); applyLanguage();
 
-  const savedTheme = localStorage.getItem("sk-theme");
-  if(savedTheme) html.dataset.theme = savedTheme;
-  $("#themeBtn").addEventListener("click", () => {
-    html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
-    localStorage.setItem("sk-theme", html.dataset.theme);
-  });
+$("#themeToggle")?.addEventListener("click",()=>{theme=theme==="light"?"dark":"light";applyTheme()});
+$("#langToggle")?.addEventListener("click",()=>{language=language==="fr"?"en":"fr";applyLanguage()});
+$("#menuToggle")?.addEventListener("click",()=>{
+  const open=document.body.classList.toggle("menu-open");
+  $("#menuPanel").setAttribute("aria-hidden",String(!open));
+});
+$$(".menu-panel a").forEach(a=>a.addEventListener("click",()=>document.body.classList.remove("menu-open")));
 
-  const header = $("#header"), progress = $("#progress");
-  addEventListener("scroll", () => {
-    header.classList.toggle("scrolled", scrollY > 20);
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.width = (max ? scrollY / max * 100 : 0) + "%";
-  }, {passive:true});
+addEventListener("scroll",()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $("#pageProgress").style.width=(h?scrollY/h*100:0)+"%";
+},{passive:true});
 
-  const observer = new IntersectionObserver(entries => entries.forEach(e => {
-    if(e.isIntersecting){ e.target.classList.add("visible"); observer.unobserve(e.target); }
-  }), {threshold:.12});
-  $$(".reveal").forEach(el => observer.observe(el));
-  setTimeout(() => $$(".reveal").forEach(el => el.classList.add("visible")), 1800);
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}
+}),{threshold:.12});
+$$(".reveal").forEach(el=>observer.observe(el));
 
-  const glow = $("#cursorGlow");
-  addEventListener("pointermove", e => {
-    glow.style.left = e.clientX + "px";
-    glow.style.top = e.clientY + "px";
-  }, {passive:true});
+$$(".filter").forEach(btn=>btn.addEventListener("click",()=>{
+  $$(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+  const f=btn.dataset.filter;
+  $$(".case-card").forEach(card=>card.classList.toggle("hidden",f!=="all"&&card.dataset.category!==f));
+}));
 
-  $$(".tilt").forEach(card => {
-    card.addEventListener("pointermove", e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      card.style.transform = `perspective(1000px) rotateY(${x*7}deg) rotateX(${-y*7}deg)`;
-    });
-    card.addEventListener("pointerleave", () => card.style.transform = "");
-  });
-
-  $("#menuBtn").addEventListener("click", () => $("#nav").classList.toggle("open"));
-  $$("#nav a").forEach(a => a.addEventListener("click", () => $("#nav").classList.remove("open")));
-
-  const cases = {
-    clientflow: {
-      tag:"APPLICATION MÉTIER · CRM", title:"GBIS ClientFlow",
-      lead:"Centraliser la relation client des petites et moyennes entreprises dans une interface simple.",
-      problem:"De nombreuses PME suivent encore leurs prospects dans des cahiers, des fichiers dispersés ou des conversations WhatsApp. L’information se perd et les relances deviennent difficiles.",
-      solution:"Un CRM léger centré sur les besoins essentiels : clients, prospects, opportunités, tâches, recherche et tableau de bord.",
-      tech:"HTML, CSS, JavaScript, LocalStorage, Google Apps Script",
-      result:"Un prototype démontrable, responsive et déployable gratuitement, conçu pour évoluer ensuite vers une base de données et une authentification.",
-      steps:["Découverte","Architecture","Prototype","Tests"]
-    },
-    dashboard: {
-      tag:"DATA & BUSINESS INTELLIGENCE", title:"Business Pulse",
-      lead:"Transformer des données opérationnelles en informations immédiatement exploitables.",
-      problem:"Les responsables reçoivent souvent des fichiers de reporting difficiles à comparer et trop lents à mettre à jour.",
-      solution:"Un tableau de bord qui regroupe ventes, opérations, objectifs et alertes dans une lecture visuelle unique.",
-      tech:"Power BI, Excel, SQL, Data modelling",
-      result:"Une meilleure visibilité sur la performance et une base solide pour des décisions plus rapides.",
-      steps:["Collecte","Nettoyage","Modélisation","Visualisation"]
-    },
-    agent: {
-      tag:"AI AGENT · AUTOMATION", title:"GBIS Copilot",
-      lead:"Un assistant expérimental pour guider les tâches et accélérer l’analyse d’informations.",
-      problem:"Les collaborateurs passent beaucoup de temps à lire, résumer et transformer des informations répétitives.",
-      solution:"Un agent conversationnel orienté métier capable d’expliquer un document, produire un résumé et proposer des actions.",
-      tech:"LLM, Ollama, Prompt design, Workflow automation",
-      result:"Une preuve de concept qui montre comment l’IA peut soutenir le travail sans remplacer la validation humaine.",
-      steps:["Cadrage","Connaissances","Prompts","Évaluation"]
-    }
-  };
-
-  const modal = $("#caseModal"), content = $("#caseContent");
-  function openCase(key){
-    const c = cases[key]; if(!c) return;
-    content.innerHTML = `<div class="case-inner">
-      <p class="kicker">${c.tag}</p><h2>${c.title}</h2>
-      <div class="case-hero"><h3>${c.lead}</h3></div>
-      <div class="case-grid">
-        <div class="case-block"><h3>01 — Contexte & problème</h3><p>${c.problem}</p></div>
-        <div class="case-block"><h3>02 — Solution</h3><p>${c.solution}</p></div>
-        <div class="case-block"><h3>03 — Technologies</h3><p>${c.tech}</p></div>
-        <div class="case-block"><h3>04 — Résultat</h3><p>${c.result}</p></div>
-      </div>
-      <div class="case-process">${c.steps.map((s,i)=>`<div><small>0${i+1}</small><b>${s}</b></div>`).join("")}</div>
-    </div>`;
-    modal.showModal();
+const articles={
+  pme:{
+    fr:`<p class="eyebrow">TRANSFORMATION DIGITALE</p><h1>Pourquoi les PME guinéennes ont besoin d’outils numériques simples</h1><p>La digitalisation ne consiste pas à acheter le logiciel le plus complexe. Elle commence par une question simple : quel problème fait perdre le plus de temps chaque semaine ?</p><p>Une PME peut déjà progresser en centralisant ses clients, ses ventes ou ses demandes dans un espace unique. L’objectif est d’éviter les doubles saisies, les informations perdues et les décisions prises sans données fiables.</p><p>Une bonne première solution doit être facile à apprendre, adaptée aux habitudes de l’équipe et suffisamment souple pour évoluer.</p>`,
+    en:`<p class="eyebrow">DIGITAL TRANSFORMATION</p><h1>Why Guinean SMEs need simple digital tools</h1><p>Digitalisation is not about buying the most complex software. It starts with one simple question: which problem wastes the most time every week?</p><p>An SME can already improve by centralising customers, sales or requests in one place. The goal is to avoid duplicate entry, lost information and decisions made without reliable data.</p><p>A good first solution must be easy to learn, adapted to the team's habits and flexible enough to evolve.</p>`
+  },
+  app:{
+    fr:`<p class="eyebrow">APPLICATIONS MÉTIERS</p><h1>Qu’est-ce qu’une application métier ?</h1><p>Une application métier est un outil conçu autour d’un processus précis d’une organisation. Elle peut servir à gérer les clients, les stocks, les dossiers, les opérations ou les rapports.</p><p>Contrairement à un outil généraliste, elle utilise le vocabulaire, les étapes et les règles du métier concerné.</p><p>Sa valeur vient de sa capacité à réduire les erreurs, accélérer le traitement et rendre l’information plus visible.</p>`,
+    en:`<p class="eyebrow">BUSINESS APPLICATIONS</p><h1>What is a business application?</h1><p>A business application is a tool designed around a specific organisational process. It can manage customers, inventory, files, operations or reports.</p><p>Unlike a general-purpose tool, it uses the vocabulary, steps and rules of the relevant business activity.</p><p>Its value comes from reducing errors, speeding up processing and making information more visible.</p>`
+  },
+  start:{
+    fr:`<p class="eyebrow">STRATÉGIE</p><h1>Comment démarrer la transformation digitale d’une entreprise</h1><p>La première étape est d’observer le travail réel : qui fait quoi, avec quelles informations et où se produisent les blocages ?</p><p>Il faut ensuite choisir un seul processus prioritaire, définir un résultat mesurable et construire un prototype simple.</p><p>Après quelques semaines d’utilisation, les retours permettent d’améliorer la solution avant de l’étendre.</p>`,
+    en:`<p class="eyebrow">STRATEGY</p><h1>How to start a company's digital transformation</h1><p>The first step is to observe real work: who does what, with which information and where do bottlenecks occur?</p><p>Then choose one priority process, define a measurable outcome and build a simple prototype.</p><p>After a few weeks of use, feedback can improve the solution before it expands.</p>`
   }
-  $$("[data-open-case]").forEach(el => el.addEventListener("click", () => openCase(el.dataset.openCase)));
-  $("[data-close-modal]").addEventListener("click", () => modal.close());
-  modal.addEventListener("click", e => { if(e.target===modal) modal.close(); });
+};
+$$(".article-open").forEach(btn=>btn.addEventListener("click",()=>{
+  $("#articleContent").innerHTML=articles[btn.dataset.article][language];
+  $("#articleModal").classList.add("open");$("#articleModal").setAttribute("aria-hidden","false");
+}));
+$$("[data-close-modal]").forEach(el=>el.addEventListener("click",()=>{
+  $("#articleModal")?.classList.remove("open");$("#articleModal")?.setAttribute("aria-hidden","true");
+}));
 
-  const articles = {
-    process:["Pourquoi une application métier doit commencer par le processus","Une application réussie ne commence pas par le choix d’un outil. Elle commence par l’observation du travail réel : qui fait quoi, avec quelles informations, à quel moment et pour prendre quelle décision. En cartographiant le processus avant de concevoir l’interface, on évite de numériser les inefficacités existantes. La technologie devient alors un moyen de simplifier le travail, réduire les erreurs et rendre l’information plus accessible."],
-    devops:["Du code à la production","Déployer ne signifie pas seulement copier des fichiers sur un serveur. Une démarche DevOps structurée relie versionnement, tests, configuration, conteneurisation, automatisation et surveillance. Mon objectif actuel est de consolider cette chaîne afin de livrer des applications plus prévisibles, reproductibles et faciles à maintenir."],
-    africa:["Construire des logiciels adaptés aux réalités locales","Un produit numérique destiné aux organisations africaines doit tenir compte de la connectivité, du coût des équipements, du niveau d’accompagnement, des habitudes de travail et de la maintenance disponible. La simplicité, le mode hors connexion, l’ergonomie mobile et la clarté des données ne sont pas des détails : ce sont des choix stratégiques."]
-  };
-  const articleModal=$("#articleModal"), articleContent=$("#articleContent");
-  $$("[data-open-article]").forEach(btn => btn.addEventListener("click", () => {
-    const a=articles[btn.dataset.openArticle];
-    articleContent.innerHTML=`<p class="kicker">SEKOU KABA / JOURNAL</p><h2>${a[0]}</h2><p>${a[1]}</p>`;
-    articleModal.showModal();
-  }));
-  $("[data-close-article]").addEventListener("click",()=>articleModal.close());
-  articleModal.addEventListener("click",e=>{if(e.target===articleModal)articleModal.close()});
-
-  const assistant=$("#assistant"), body=$("#assistantBody"), input=$("#assistantInput");
-  $("#assistantLaunch").addEventListener("click",()=>{assistant.classList.toggle("open");assistant.setAttribute("aria-hidden",!assistant.classList.contains("open"));});
-  $("#assistantClose").addEventListener("click",()=>assistant.classList.remove("open"));
-  function answer(q){
-    const s=q.toLowerCase();
-    if(s.includes("compét")||s.includes("skill")) return "Sekou travaille sur le développement web, les applications métiers, les bases de données, la BI, le DevOps, le No-Code et les agents IA.";
-    if(s.includes("gbis")) return "GBIS signifie Guinea Business Innovation Solutions. La vision est de créer des logiciels et services de transformation digitale adaptés aux organisations africaines.";
-    if(s.includes("dispo")||s.includes("contact")) return "Sekou est ouvert aux collaborations, projets numériques et opportunités professionnelles. Utilisez la section Contact pour préparer un email.";
-    if(s.includes("formation")||s.includes("miage")) return "Sekou est diplômé en MIAGE, une formation qui relie informatique, gestion et systèmes d’information.";
-    return "Je peux vous renseigner sur ses compétences, sa formation, GBIS, ses projets ou sa disponibilité.";
+const answers={
+  profile:{
+    fr:"Sekou Kaba est un professionnel guinéen diplômé en MIAGE. Son profil relie informatique, gestion, opérations et transformation digitale.",
+    en:"Sekou Kaba is a Guinean professional with a MIAGE degree. His profile connects IT, management, operations and digital transformation."
+  },
+  skills:{
+    fr:"Ses compétences couvrent le développement web, les applications no-code, Excel et la data, Git/Docker, l’analyse des processus et la gestion de projet.",
+    en:"His skills include web development, no-code applications, Excel and data, Git/Docker, process analysis and project management."
+  },
+  services:{
+    fr:"Il propose des sites professionnels, des applications métiers no-code, des tableaux de bord Excel et un accompagnement à la transformation digitale.",
+    en:"He offers professional websites, no-code business applications, Excel dashboards and digital transformation support."
+  },
+  gbis:{
+    fr:"GBIS signifie Guinea Business Innovation Solutions. C’est un projet en construction destiné à créer des logiciels métiers adaptés aux organisations africaines.",
+    en:"GBIS means Guinea Business Innovation Solutions. It is a developing venture aiming to create business software adapted to African organisations."
+  },
+  contact:{
+    fr:"Vous pouvez utiliser la page Contact pour envoyer directement votre message. Il sera enregistré et transmis par email.",
+    en:"You can use the Contact page to send your message directly. It will be recorded and forwarded by email."
   }
-  function send(q){
-    if(!q.trim())return;
-    body.insertAdjacentHTML("beforeend",`<div class="user-msg">${q.replace(/[<>]/g,"")}</div>`);
-    setTimeout(()=>{body.insertAdjacentHTML("beforeend",`<div class="bot-msg">${answer(q)}</div>`);body.scrollTop=body.scrollHeight},350);
-    body.scrollTop=body.scrollHeight;
+};
+function addChat(text,type){
+  const el=document.createElement("div");el.className="chat-message "+type;el.textContent=text;
+  $("#chatWindow").append(el);$("#chatWindow").scrollTop=$("#chatWindow").scrollHeight;
+}
+function answerQuestion(key){
+  addChat(answers[key]?.[language]||answers.profile[language],"bot");
+}
+$$("[data-question]").forEach(b=>b.addEventListener("click",()=>{
+  addChat(b.dataset[language],"user");setTimeout(()=>answerQuestion(b.dataset.question),350);
+}));
+$("#chatForm")?.addEventListener("submit",e=>{
+  e.preventDefault();const input=$("#chatInput"),q=input.value.trim();if(!q)return;
+  addChat(q,"user");input.value="";
+  const lower=q.toLowerCase();
+  let key=lower.includes("gbis")?"gbis":lower.includes("comp")||lower.includes("skill")?"skills":lower.includes("service")?"services":lower.includes("contact")||lower.includes("email")?"contact":"profile";
+  setTimeout(()=>answerQuestion(key),450);
+});
+
+$$("[data-topic]").forEach(b=>b.addEventListener("click",()=>{
+  $("#subjectInput").value=b.dataset.topic;$("#subjectInput").focus();
+}));
+
+$("#contactForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,button=form.querySelector('button[type="submit"]'),status=$("#formStatus");
+  const data=Object.fromEntries(new FormData(form).entries());
+  button.disabled=true;button.textContent=language==="fr"?"Envoi en cours…":"Sending…";status.textContent="";
+  try{
+    await fetch(window.GOOGLE_SCRIPT_URL||"https://script.google.com/macros/s/AKfycbxOQmtmfronTLaZcGCT0HEcnvTNvlJLCLvRldZTWi4oX6YjW9Omk2vBMpp5t5uiqb7X3g/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)});
+    status.textContent=language==="fr"?"Message envoyé avec succès. Merci !":"Message sent successfully. Thank you!";
+    form.reset();
+  }catch(error){
+    console.error(error);status.textContent=language==="fr"?"L’envoi a échoué. Vérifiez votre connexion.":"Sending failed. Check your connection.";
+  }finally{
+    button.disabled=false;button.textContent=language==="fr"?"Envoyer le message":"Send message";
   }
-  $("#assistantForm").addEventListener("submit",e=>{e.preventDefault();send(input.value);input.value=""});
-  $$(".quick-prompts button").forEach(b=>b.addEventListener("click",()=>send(b.textContent)));
+});
 
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxOQmtmfronTLaZcGCT0HEcnvTNvlJLCLvRldZTWi4oX6YjW9Omk2vBMpp5t5uiqb7X3g/exec";
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
 
-  $("#contactForm").addEventListener("submit", async e => {
+
+// ASK SK global widget
+const globalAnswers = {
+  profile: {
+    fr: "Sekou Kaba est un professionnel guinéen diplômé en MIAGE. Son parcours relie informatique, gestion, opérations et transformation digitale.",
+    en: "Sekou Kaba is a Guinean professional with a MIAGE degree. His background connects IT, management, operations and digital transformation."
+  },
+  projects: {
+    fr: "Ses projets couvrent les applications métiers, les tableaux de bord, l’automatisation, les portfolios professionnels et le développement de GBIS.",
+    en: "His projects cover business applications, dashboards, automation, professional portfolios and the development of GBIS."
+  },
+  services: {
+    fr: "Il propose des sites professionnels, des applications métiers no-code, des tableaux de bord Excel et un accompagnement à la transformation digitale.",
+    en: "He offers professional websites, no-code business applications, Excel dashboards and digital transformation support."
+  },
+  gbis: {
+    fr: "GBIS signifie Guinea Business Innovation Solutions. C’est un projet technologique orienté vers les logiciels métiers adaptés aux organisations africaines.",
+    en: "GBIS means Guinea Business Innovation Solutions. It is a technology venture focused on business software adapted to African organisations."
+  },
+  contact: {
+    fr: "Utilisez la page Contact pour envoyer votre message directement. Il sera enregistré dans Google Sheets et transmis par email.",
+    en: "Use the Contact page to send your message directly. It will be recorded in Google Sheets and forwarded by email."
+  }
+};
+
+function addGlobalMessage(text, type){
+  const box = $("#askskPopupMessages");
+  if(!box) return;
+  const el = document.createElement("div");
+  el.className = "chat-message " + type;
+  el.textContent = text;
+  box.append(el);
+  box.scrollTop = box.scrollHeight;
+}
+
+function resolveGlobalQuestion(text){
+  const q = text.toLowerCase();
+  if(q.includes("gbis")) return "gbis";
+  if(q.includes("projet") || q.includes("project")) return "projects";
+  if(q.includes("service")) return "services";
+  if(q.includes("contact") || q.includes("email")) return "contact";
+  return "profile";
+}
+
+function openAskSK(){
+  const popup = $("#askskPopup");
+  const launcher = $("#askskLauncher");
+  if(!popup || !launcher) return;
+  popup.classList.add("open");
+  popup.setAttribute("aria-hidden","false");
+  launcher.setAttribute("aria-expanded","true");
+  setTimeout(()=>$("#askskPopupInput")?.focus(),180);
+}
+
+function closeAskSK(){
+  const popup = $("#askskPopup");
+  const launcher = $("#askskLauncher");
+  if(!popup || !launcher) return;
+  popup.classList.remove("open");
+  popup.setAttribute("aria-hidden","true");
+  launcher.setAttribute("aria-expanded","false");
+}
+
+$("#askskLauncher")?.addEventListener("click",()=>{
+  $("#askskPopup")?.classList.contains("open") ? closeAskSK() : openAskSK();
+});
+$("#askskClose")?.addEventListener("click",closeAskSK);
+
+$$("[data-global-question]").forEach(btn=>btn.addEventListener("click",()=>{
+  const key = btn.dataset.globalQuestion;
+  addGlobalMessage(btn.dataset[language] || btn.textContent.trim(), "user");
+  setTimeout(()=>addGlobalMessage(globalAnswers[key][language], "bot"), 280);
+}));
+
+$("#askskPopupForm")?.addEventListener("submit",e=>{
+  e.preventDefault();
+  const input = $("#askskPopupInput");
+  const q = input?.value.trim();
+  if(!q) return;
+  addGlobalMessage(q,"user");
+  input.value="";
+  const key = resolveGlobalQuestion(q);
+  setTimeout(()=>addGlobalMessage(globalAnswers[key][language],"bot"),350);
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closeAskSK();
+});
+
+document.addEventListener("click",e=>{
+  const widget=$("#askskWidget");
+  if(widget && !widget.contains(e.target) && $("#askskPopup")?.classList.contains("open")){
+    closeAskSK();
+  }
+});
+
+const originalApplyLanguage = applyLanguage;
+applyLanguage = function(){
+  originalApplyLanguage();
+  const input=$("#askskPopupInput");
+  if(input) input.placeholder=language==="fr"?"Écrivez votre question…":"Type your question…";
+};
+applyLanguage();
+
+
+// V4.1 animated counters
+function animateCounter(el){
+  const raw = el.textContent.trim();
+  const match = raw.match(/(\d+)/);
+  if(!match) return;
+  const target = Number(match[1]);
+  const prefix = raw.slice(0, match.index);
+  const suffix = raw.slice(match.index + match[1].length);
+  const start = performance.now();
+  const duration = 900;
+  function step(now){
+    const progress = Math.min((now-start)/duration,1);
+    const value = Math.round(target*(1-Math.pow(1-progress,3)));
+    el.textContent = prefix + String(value).padStart(match[1].length,"0") + suffix;
+    if(progress<1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+const counterObserver = new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){
+    entry.target.classList.add("counter-number");
+    animateCounter(entry.target);
+    counterObserver.unobserve(entry.target);
+  }
+}),{threshold:.6});
+$$(".stat-strip b").forEach(el=>counterObserver.observe(el));
+
+// Local-only admin dashboard
+const adminUnlock=$("#adminUnlock");
+const adminLogin=$("#adminLogin");
+const adminDashboard=$("#adminDashboard");
+adminUnlock?.addEventListener("click",()=>{
+  const code=$("#adminCode")?.value || "";
+  if(code==="portfolio41"){
+    adminLogin.hidden=true;
+    adminDashboard.hidden=false;
+    const saved=JSON.parse(localStorage.getItem("sk-admin-checklist")||"{}");
+    $$("#adminForm input[type=checkbox]").forEach(i=>i.checked=Boolean(saved[i.name]));
+    updateAdminProgress();
+  } else {
+    $("#adminLoginStatus").textContent=language==="fr"?"Code incorrect.":"Incorrect code.";
+  }
+});
+function updateAdminProgress(){
+  const boxes=$$("#adminForm input[type=checkbox]");
+  if(!boxes.length)return;
+  const done=boxes.filter(b=>b.checked).length;
+  $("#metricProgress").textContent=Math.round(done/boxes.length*100)+"%";
+}
+$("#adminForm")?.addEventListener("submit",e=>{
+  e.preventDefault();
+  const data={};
+  $$("#adminForm input[type=checkbox]").forEach(i=>data[i.name]=i.checked);
+  localStorage.setItem("sk-admin-checklist",JSON.stringify(data));
+  updateAdminProgress();
+});
+
+
+// V4.2 ASK SK contextual assistant
+const v42IntentAnswers = {
+  school: {
+    fr: "SchoolFlow correspond à la gestion d’une école : élèves, inscriptions, paiements, notes, absences et rôles.",
+    en: "SchoolFlow covers school management: students, enrolment, payments, grades, attendance and roles.",
+    href: "schoolflow.html", labelFr: "Voir SchoolFlow", labelEn: "View SchoolFlow"
+  },
+  crm: {
+    fr: "GBIS ClientFlow aide une PME à centraliser prospects, clients, opportunités et relances.",
+    en: "GBIS ClientFlow helps an SME centralise prospects, customers, opportunities and follow-ups.",
+    href: "clientflow.html", labelFr: "Voir ClientFlow", labelEn: "View ClientFlow"
+  },
+  operations: {
+    fr: "Operations Pulse sert à suivre incidents, priorités, responsables, délais et indicateurs.",
+    en: "Operations Pulse tracks incidents, priorities, owners, deadlines and metrics.",
+    href: "operations-pulse.html", labelFr: "Voir Operations Pulse", labelEn: "View Operations Pulse"
+  },
+  gbis42: {
+    fr: "GBIS est actuellement en phase de conception et de prototypage. Sa vision : créer des logiciels métiers simples pour les organisations africaines.",
+    en: "GBIS is currently in a design and prototyping phase. Its vision is to build simple business software for African organisations.",
+    href: "gbis.html", labelFr: "Découvrir GBIS", labelEn: "Explore GBIS"
+  },
+  hire: {
+    fr: "Sekou peut intervenir sur un prototype, un site professionnel, un tableau de bord ou la digitalisation d’un processus.",
+    en: "Sekou can help with a prototype, professional website, dashboard or process digitalisation.",
+    href: "contact.html", labelFr: "Contacter Sekou", labelEn: "Contact Sekou"
+  }
+};
+
+function v42ResolveIntent(text){
+  const q=text.toLowerCase();
+  if(/école|ecole|school|élève|eleve|bulletin|note|absence|inscription/.test(q)) return "school";
+  if(/crm|client|prospect|commercial|vente|relance/.test(q)) return "crm";
+  if(/incident|opération|operation|sécurité|securite|dashboard|tableau de bord/.test(q)) return "operations";
+  if(/gbis|entreprise|startup|fondateur/.test(q)) return "gbis42";
+  if(/contact|travailler|collaborer|service|besoin|devis/.test(q)) return "hire";
+  return null;
+}
+
+function addAskAction(answer){
+  const box=$("#askskPopupMessages"); if(!box) return;
+  const wrap=document.createElement("div");
+  wrap.className="asksk-action-wrap";
+  const a=document.createElement("a");
+  a.className="asksk-action";
+  a.href=answer.href;
+  a.textContent=language==="fr"?answer.labelFr:answer.labelEn;
+  wrap.append(a); box.append(wrap); box.scrollTop=box.scrollHeight;
+}
+
+const v42Form=$("#askskPopupForm");
+if(v42Form){
+  v42Form.addEventListener("submit",e=>{
+    const input=$("#askskPopupInput");
+    const q=input?.value.trim();
+    const intent=q ? v42ResolveIntent(q) : null;
+    if(!intent) return;
     e.preventDefault();
-
-    const form = e.currentTarget;
-    const submitButton = form.querySelector('button[type="submit"]');
-    const status = $("#formStatus");
-    const data = Object.fromEntries(new FormData(form).entries());
-
-    submitButton.disabled = true;
-    submitButton.textContent = language === "fr" ? "Envoi en cours…" : "Sending…";
-    status.textContent = "";
-
-    try {
-      await fetch(GOOGLE_SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(data)
-      });
-
-      status.textContent = language === "fr"
-        ? "Message envoyé avec succès. Merci !"
-        : "Message sent successfully. Thank you!";
-      form.reset();
-    } catch (error) {
-      console.error("Erreur formulaire :", error);
-      status.textContent = language === "fr"
-        ? "L’envoi a échoué. Vérifiez votre connexion puis réessayez."
-        : "Sending failed. Check your connection and try again.";
-    } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = language === "fr"
-        ? "Envoyer le message"
-        : "Send message";
-    }
-  });
-
-  if("serviceWorker" in navigator && location.protocol.startsWith("http")){
-    addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
-  }
-})();
+    e.stopImmediatePropagation();
+    addGlobalMessage(q,"user");
+    input.value="";
+    const answer=v42IntentAnswers[intent];
+    setTimeout(()=>{ addGlobalMessage(answer[language],"bot"); addAskAction(answer); },320);
+  }, true);
+}
