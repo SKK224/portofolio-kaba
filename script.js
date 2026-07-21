@@ -1,76 +1,112 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const bootScreen = document.getElementById("bootScreen");
-  const bootLog = document.getElementById("bootLog");
-  const bootProgress = document.getElementById("bootProgress");
-  const skipBoot = document.getElementById("skipBoot");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const logs = [
-    "Connexion au nœud SK-001...",
-    "Chargement du profil numérique...",
-    "Synchronisation des modules DevOps, Data et IA...",
-    "Connexion au réseau GBIS...",
-    "Système opérationnel."
-  ];
-
-  function finishBoot() {
-    bootScreen?.classList.add("is-done");
-    document.body.style.overflow = "";
-  }
-
-  if (!reduceMotion && bootScreen && bootLog && bootProgress) {
-    document.body.style.overflow = "hidden";
-    let index = 0;
-    const timer = setInterval(() => {
-      const line = document.createElement("p");
-      line.textContent = "> " + logs[index];
-      bootLog.appendChild(line);
-      bootProgress.style.width = ((index + 1) / logs.length) * 100 + "%";
-      index++;
-      if (index >= logs.length) {
-        clearInterval(timer);
-        setTimeout(finishBoot, 650);
-      }
-    }, 520);
-  } else {
-    finishBoot();
-  }
-
-  skipBoot?.addEventListener("click", finishBoot);
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-  const menuToggle = document.getElementById("menuToggle");
+  const header = document.getElementById("siteHeader");
+  const progress = document.getElementById("scrollProgress");
+  const menuButton = document.getElementById("menuButton");
   const mobileNav = document.getElementById("mobileNav");
 
-  menuToggle?.addEventListener("click", () => {
-    const open = mobileNav.classList.toggle("is-open");
-    menuToggle.setAttribute("aria-expanded", String(open));
+  function updateScrollUI() {
+    const scrollTop = window.scrollY;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = scrollable > 0 ? (scrollTop / scrollable) * 100 : 0;
+
+    if (progress) progress.style.width = `${percent}%`;
+    header?.classList.toggle("is-scrolled", scrollTop > 20);
+  }
+
+  updateScrollUI();
+  window.addEventListener("scroll", updateScrollUI, { passive: true });
+
+  menuButton?.addEventListener("click", () => {
+    const isOpen = mobileNav.classList.toggle("is-open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
   });
 
   mobileNav?.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
       mobileNav.classList.remove("is-open");
-      menuToggle?.setAttribute("aria-expanded", "false");
+      menuButton?.setAttribute("aria-expanded", "false");
     });
   });
+
+  if (!reduceMotion) {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+  } else {
+    document.querySelectorAll(".reveal").forEach(element => element.classList.add("visible"));
+  }
 
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener("click", event => {
       const target = document.querySelector(link.getAttribute("href"));
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      }
+      if (!target) return;
+
+      event.preventDefault();
+      target.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
     });
+  });
+
+  // ==========================================================
+  // GOOGLE APPS SCRIPT
+  // Colle ici l’URL de ton application Web qui se termine par /exec.
+  // ==========================================================
+  const GOOGLE_SCRIPT_URL = "COLLE_ICI_TON_URL_GOOGLE_APPS_SCRIPT";
+
+  const contactForm = document.getElementById("contactForm");
+  const formStatus = document.getElementById("formStatus");
+  const submitButton = document.getElementById("submitButton");
+
+  contactForm?.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/macros/s/")) {
+      formStatus.textContent = "Le formulaire doit encore être connecté à Google Apps Script.";
+      formStatus.className = "form-status is-error";
+      return;
+    }
+
+    const formData = new FormData(contactForm);
+
+    if (String(formData.get("website") || "").trim()) return;
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Envoi en cours…";
+    formStatus.textContent = "";
+
+    try {
+      const payload = new URLSearchParams();
+      formData.forEach((value, key) => payload.append(key, String(value)));
+
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+        },
+        body: payload.toString()
+      });
+
+      contactForm.reset();
+      formStatus.textContent = "Message envoyé avec succès.";
+      formStatus.className = "form-status is-success";
+    } catch (error) {
+      console.error(error);
+      formStatus.textContent = "Une erreur est survenue. Réessaie dans quelques instants.";
+      formStatus.className = "form-status is-error";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = "Envoyer le message";
+    }
   });
 });

@@ -1,41 +1,58 @@
-# Portfolio Sekou Kaba — Digital Command Center
+# Sekou Kaba Digital Experience
 
-Portfolio statique immersif combinant :
+Portfolio moderne, clair et compréhensible par tous.
 
-- un data center futuriste ;
-- un centre de commandement IA ;
-- une carte stylisée de l’Afrique ;
-- une présentation honnête des compétences et projets.
+## Contenu
 
-## Structure
+- Accueil avec photo professionnelle
+- À propos
+- Compétences
+- Parcours
+- Projets
+- Présentation complète de GBIS
+- Feuille de route
+- Contact Gmail + Google Sheets
+- Responsive
+- Animations sobres
+- SEO de base
+- Accessibilité
+
+## Fichiers
 
 - `index.html`
 - `style.css`
 - `animations.css`
 - `script.js`
+- `google-apps-script/Code.gs`
+- `INSTALLATION.md`
 - `robots.txt`
 - `sitemap.xml`
-- `assets/`
+- `assets/images/`
+- `assets/documents/`
 
-## Personnalisation indispensable
+## Avant publication
 
-Dans `index.html` :
+Dans `index.html`, remplace :
 
-1. Remplace la photo temporaire par ta vraie photo.
-2. Ajoute tes vrais liens LinkedIn et GitHub.
-3. Remplace les coordonnées de contact.
-4. Remplace `YOUR_FORM_ID` par ton identifiant Formspree.
-5. Ajoute les vraies captures d’écran de tes projets.
-6. Mets à jour l’URL canonique si tu utilises un domaine personnalisé.
+- `TON_EMAIL@gmail.com`
+- les liens LinkedIn et GitHub
+- le domaine canonique si nécessaire
+
+Dans `script.js`, remplace :
+
+```javascript
+const GOOGLE_SCRIPT_URL = "COLLE_ICI_TON_URL_GOOGLE_APPS_SCRIPT";
+```
+
+Dans `google-apps-script/Code.gs`, remplace :
+
+```javascript
+const OWNER_EMAIL = "TON_ADRESSE_GMAIL@gmail.com";
+```
 
 ## Déploiement Netlify
 
-Le site ne nécessite aucune commande de build.
+Aucune commande de build.
 
-- Build command : laisser vide
+- Build command : vide
 - Publish directory : `/`
-
-## Important
-
-Ne présente pas un projet comme terminé ou déployé sans preuve. Utilise :
-`Prototype`, `Expérimental`, `En construction` ou `Démonstration`.

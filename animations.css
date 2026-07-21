@@ -1,39 +1,19 @@
-@keyframes pulseGlow{
-  0%,100%{box-shadow:0 0 8px rgba(48,214,138,.35)}
-  50%{box-shadow:0 0 24px rgba(48,214,138,.8)}
+@keyframes floatSoft{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
 }
-.status-dot{animation:pulseGlow 2s infinite}
+.floating-card-one{animation:floatSoft 5s ease-in-out infinite}
+.floating-card-two{animation:floatSoft 5.8s ease-in-out infinite reverse}
 
-@keyframes scanRotate{
-  from{transform:rotate(0)}
-  to{transform:rotate(360deg)}
+@keyframes pulseStatus{
+  0%,100%{box-shadow:0 0 0 0 rgba(47,202,114,.45)}
+  50%{box-shadow:0 0 0 8px rgba(47,202,114,0)}
 }
-.scan-ring::before{
-  content:"";
-  position:absolute;
-  inset:-10px;
-  border-radius:50%;
-  border-top:2px solid var(--cyan);
-  border-right:2px solid transparent;
-  animation:scanRotate 5s linear infinite;
-}
+.status-dot{animation:pulseStatus 2s infinite}
 
-@keyframes dashMove{
-  to{stroke-dashoffset:-180}
+@keyframes orbMove{
+  0%,100%{transform:translate3d(0,0,0) scale(1)}
+  50%{transform:translate3d(18px,-12px,0) scale(1.05)}
 }
-.network-line{animation:dashMove 8s linear infinite}
-.network-line.delay-1{animation-delay:-2s}
-.network-line.delay-2{animation-delay:-4s}
-.network-line.delay-3{animation-delay:-6s}
-
-@keyframes corePulse{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.04)}
-}
-.core-center{animation:corePulse 3s ease-in-out infinite}
-
-@keyframes blink{
-  0%,45%{opacity:1}
-  46%,100%{opacity:.2}
-}
-.typing::after{content:"_";animation:blink 1s infinite}
+.orb-one{animation:orbMove 8s ease-in-out infinite}
+.orb-two{animation:orbMove 10s ease-in-out infinite reverse}
