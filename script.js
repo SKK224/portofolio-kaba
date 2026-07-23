@@ -12,9 +12,22 @@ function applyTheme(){
 function applyLanguage(){
   root.lang=language;
   $$("[data-fr][data-en]").forEach(el=>el.textContent=el.dataset[language]);
+
+  $$("[data-aria-label-fr][data-aria-label-en]").forEach(el=>{
+    el.setAttribute("aria-label", language==="fr" ? el.dataset.ariaLabelFr : el.dataset.ariaLabelEn);
+  });
+  $$("[data-placeholder-fr][data-placeholder-en]").forEach(el=>{
+    el.setAttribute("placeholder", language==="fr" ? el.dataset.placeholderFr : el.dataset.placeholderEn);
+  });
+  $$("[data-title-fr][data-title-en]").forEach(el=>{
+    el.setAttribute("title", language==="fr" ? el.dataset.titleFr : el.dataset.titleEn);
+  });
+
   $("#langToggle").textContent=language==="fr"?"EN":"FR";
   const input=$("#chatInput");
   if(input) input.placeholder=language==="fr"?"Écrivez votre question…":"Type your question…";
+  const popupInput=$("#askskPopupInput");
+  if(popupInput) popupInput.placeholder=language==="fr"?"Écrivez votre question…":"Type your question…";
   localStorage.setItem("sk-lang",language);
 }
 applyTheme(); applyLanguage();

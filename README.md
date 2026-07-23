@@ -47,3 +47,9 @@ Ne jamais publier de rapports internes, identifiants, dossiers réels ou informa
 - titres Hero adaptés aux largeurs tablette ;
 - ASK SK masqué pendant l’ouverture du menu ;
 - nouveau cache Service Worker pour forcer le chargement du correctif.
+
+## Correctif V5.2 — traduction complète
+La première V5 ne traduisait que les éléments possédant les attributs `data-fr` et `data-en`.
+La V5.2 ajoute ces traductions aux contenus principaux, aux cartes, aux études de cas,
+aux sections GBIS, au formulaire, au menu, à ASK SK et aux attributs d’accessibilité.
+Le cache PWA a également été renouvelé.
