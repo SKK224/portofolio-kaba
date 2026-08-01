@@ -15,6 +15,17 @@
 - détection automatique des nouvelles versions et rechargement unique sans intervention.
 - palette verte GBIS : émeraude, vert lumineux, bleu nuit et surfaces naturelles.
 
+## Refonte V6 — GBIS Bento Studio
+
+- titres réduits et hiérarchie plus équilibrée ;
+- navigation flottante et compacte ;
+- accueil restructuré en blocs Bento ;
+- hero plus court avec portrait encadré ;
+- projets plus visuels et asymétriques ;
+- section parcours éditoriale ;
+- pages internes, contact et pied de page harmonisés ;
+- mise en page mobile entièrement empilée.
+
 ## Orientation
 La V5 transforme le portfolio en une identité numérique premium :
 - positionnement clair : applications métiers, automatisation et data ;

@@ -14,6 +14,9 @@
 /style.css
   Cache-Control: public, max-age=0, must-revalidate
 
+/design-v6.css
+  Cache-Control: public, max-age=0, must-revalidate
+
 /script.js
   Cache-Control: public, max-age=0, must-revalidate
 
