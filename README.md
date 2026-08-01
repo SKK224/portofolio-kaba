@@ -10,6 +10,7 @@
 - contact enrichi d’un consentement et d’informations directes ;
 - titre, image sociale, favicon et métadonnées améliorés ;
 - stack proposée adaptée avec MySQL.
+- nouvelle identité typographique : Manrope pour les titres et Inter pour les textes.
 
 ## Orientation
 La V5 transforme le portfolio en une identité numérique premium :
