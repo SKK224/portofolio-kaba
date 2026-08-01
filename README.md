@@ -1,4 +1,15 @@
-# Portfolio Sekou Kaba — V5
+# Portfolio Sekou Kaba — V5.3 améliorée
+
+## Améliorations V5.3
+
+- positionnement plus précis et orienté applications métiers ;
+- appellation « Guinea Business Innovation Solutions » uniformisée ;
+- sections plus compactes et animations plus résilientes ;
+- prototypes et données fictives clairement identifiés ;
+- preuves MIAGE, administration et expérience terrain renforcées ;
+- contact enrichi d’un consentement et d’informations directes ;
+- titre, image sociale, favicon et métadonnées améliorés ;
+- stack proposée adaptée avec MySQL.
 
 ## Orientation
 La V5 transforme le portfolio en une identité numérique premium :

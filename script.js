@@ -45,10 +45,16 @@ addEventListener("scroll",()=>{
   $("#pageProgress").style.width=(h?scrollY/h*100:0)+"%";
 },{passive:true});
 
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
-  if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}
-}),{threshold:.12});
-$$(".reveal").forEach(el=>observer.observe(el));
+const revealItems=$$(".reveal");
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}
+  }),{threshold:.05,rootMargin:"0px 0px 120px 0px"});
+  revealItems.forEach(el=>observer.observe(el));
+  setTimeout(()=>revealItems.forEach(el=>el.classList.add("visible")),1200);
+}else{
+  revealItems.forEach(el=>el.classList.add("visible"));
+}
 
 $$(".filter").forEach(btn=>btn.addEventListener("click",()=>{
   $$(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
