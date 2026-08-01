@@ -81,3 +81,10 @@ La première V5 ne traduisait que les éléments possédant les attributs `data-
 La V5.2 ajoute ces traductions aux contenus principaux, aux cartes, aux études de cas,
 aux sections GBIS, au formulaire, au menu, à ASK SK et aux attributs d’accessibilité.
 Le cache PWA a également été renouvelé.
+
+## Version V6.3 — animations attractives
+- apparition progressive et décalée des sections au défilement ;
+- mouvement doux des illustrations et cartes flottantes ;
+- effet de profondeur à la souris sur les grands visuels ;
+- boutons et cartes plus interactifs ;
+- animations désactivées automatiquement si l’appareil demande moins de mouvement.

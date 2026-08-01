@@ -45,6 +45,16 @@ addEventListener("scroll",()=>{
   $("#pageProgress").style.width=(h?scrollY/h*100:0)+"%";
 },{passive:true});
 
+const animatedSelectors=[
+  ".visual-hero", ".v5-section-head", ".v5-service-card", ".v5-project-card",
+  ".v5-story", ".v5-gbis", ".v5-contact-cta", ".v42-project-row",
+  ".case-panel", ".case-card", ".service-card", ".article-card",
+  ".timeline-item", ".skill-group", ".profile-layout", ".contact-layout"
+];
+$$(animatedSelectors.join(",")).forEach((el,index)=>{
+  el.classList.add("reveal","reveal-v63");
+  el.style.setProperty("--reveal-delay",`${Math.min(index%4,3)*70}ms`);
+});
 const revealItems=$$(".reveal");
 if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
@@ -54,6 +64,27 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
   setTimeout(()=>revealItems.forEach(el=>el.classList.add("visible")),1200);
 }else{
   revealItems.forEach(el=>el.classList.add("visible"));
+}
+
+// Mouvement de profondeur discret sur les grandes illustrations (souris uniquement).
+if(matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  $$(".visual-hero").forEach(hero=>{
+    hero.addEventListener("pointermove",event=>{
+      const rect=hero.getBoundingClientRect();
+      const x=(event.clientX-rect.left)/rect.width-.5;
+      const y=(event.clientY-rect.top)/rect.height-.5;
+      hero.style.setProperty("--tilt-x",`${(-y*2.2).toFixed(2)}deg`);
+      hero.style.setProperty("--tilt-y",`${(x*2.2).toFixed(2)}deg`);
+      hero.style.setProperty("--glow-x",`${((x+.5)*100).toFixed(1)}%`);
+      hero.style.setProperty("--glow-y",`${((y+.5)*100).toFixed(1)}%`);
+    });
+    hero.addEventListener("pointerleave",()=>{
+      hero.style.setProperty("--tilt-x","0deg");
+      hero.style.setProperty("--tilt-y","0deg");
+      hero.style.setProperty("--glow-x","75%");
+      hero.style.setProperty("--glow-y","25%");
+    });
+  });
 }
 
 $$(".filter").forEach(btn=>btn.addEventListener("click",()=>{
