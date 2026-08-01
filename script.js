@@ -144,7 +144,23 @@ $("#contactForm")?.addEventListener("submit",async e=>{
   }
 });
 
-if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(()=>{}));
+if("serviceWorker" in navigator){
+  let updateReloadStarted=false;
+  addEventListener("load",async()=>{
+    try{
+      const registration=await navigator.serviceWorker.register("service-worker.js",{updateViaCache:"none"});
+      await registration.update();
+      setInterval(()=>registration.update().catch(()=>{}),60000);
+      navigator.serviceWorker.addEventListener("controllerchange",()=>{
+        if(updateReloadStarted)return;
+        updateReloadStarted=true;
+        location.reload();
+      });
+    }catch(error){
+      console.warn("Mise à jour automatique indisponible.",error);
+    }
+  });
+}
 
 
 // ASK SK global widget

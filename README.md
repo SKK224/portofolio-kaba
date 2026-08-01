@@ -10,7 +10,9 @@
 - contact enrichi d’un consentement et d’informations directes ;
 - titre, image sociale, favicon et métadonnées améliorés ;
 - stack proposée adaptée avec MySQL.
-- nouvelle identité typographique : Manrope pour les titres et Inter pour les textes.
+- identité typographique premium : Sora pour les titres et Inter pour les textes.
+- cache du service worker actualisé pour diffuser immédiatement les nouveaux styles.
+- détection automatique des nouvelles versions et rechargement unique sans intervention.
 
 ## Orientation
 La V5 transforme le portfolio en une identité numérique premium :
