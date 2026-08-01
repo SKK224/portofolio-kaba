@@ -25,6 +25,8 @@
 - section parcours éditoriale ;
 - pages internes, contact et pied de page harmonisés ;
 - mise en page mobile entièrement empilée.
+- menu mobile V6.1 compact, en grille et compatible avec les petits écrans.
+- illustrations 3D originales intégrées aux pages Ressources, Services et Projets.
 
 ## Orientation
 La V5 transforme le portfolio en une identité numérique premium :

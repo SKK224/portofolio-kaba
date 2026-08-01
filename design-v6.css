@@ -99,6 +99,25 @@ body{
 
 .page-hero{padding:clamp(4.5rem,8vw,7rem) 0 3rem}
 .page-hero .lead{font-size:1.08rem}
+.visual-hero{
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(420px,1.18fr);
+  align-items:center;
+  gap:clamp(1.5rem,4vw,4rem);
+  margin-top:clamp(2rem,4vw,3.5rem);
+  padding:clamp(1.25rem,3vw,2.2rem);
+  border:1px solid var(--line);
+  border-radius:34px;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--surface) 90%,var(--surface-2)),var(--surface));
+  box-shadow:0 28px 80px rgba(11,41,72,.09);
+  overflow:hidden;
+}
+.visual-hero-copy{position:relative;z-index:1;padding:clamp(.4rem,2vw,1.1rem)}
+.visual-hero h1{max-width:13ch;font-size:clamp(2.25rem,4.2vw,4rem)}
+.visual-hero-art{position:relative;margin:0;min-width:0;border-radius:26px;overflow:hidden;background:var(--surface-2)}
+.visual-hero-art:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.55);border-radius:inherit;pointer-events:none}
+.visual-hero-art img{width:100%;height:100%;min-height:390px;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.visual-hero:hover .visual-hero-art img{transform:scale(1.018)}
 .v42-project-list,.case-study-grid,.case-grid,.service-grid,.article-grid{gap:1rem}
 .v42-project-row,.case-panel,.case-card,.service-card,.article-card,.timeline-card,.contact-form{border-radius:24px;background:var(--surface);box-shadow:none}
 .v42-project-row{padding:1.35rem;border:1px solid var(--line)}
@@ -134,6 +153,82 @@ body{
   .v5-story-copy{padding:1.5rem}
   .v5-gbis,.v5-contact-cta{margin-block:3rem;border-radius:26px}
   .v5-about-hero{grid-template-columns:1fr;gap:1.5rem}
+  .visual-hero{grid-template-columns:1fr;gap:1rem;margin-top:1.5rem;padding:1rem;border-radius:26px}
+  .visual-hero-copy{padding:.6rem .35rem}
+  .visual-hero h1{max-width:15ch;font-size:clamp(2rem,9vw,3rem)}
+  .visual-hero-art{border-radius:20px}
+  .visual-hero-art img{min-height:0;aspect-ratio:16/10;object-fit:cover}
+
+  /* Menu mobile V6.1 */
+  .site-header{padding-inline:.65rem}
+  .brand{gap:.55rem;min-width:0}
+  .brand img{width:38px;height:38px}
+  .brand b{font-size:.92rem;white-space:nowrap}
+  .header-actions{gap:.35rem}
+  .header-actions .icon-button,.menu-button{width:40px;height:40px;flex:0 0 40px}
+  .menu-panel{
+    inset:72px 0 0;
+    padding:.85rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--bg) 96%,var(--v6-navy));
+    overscroll-behavior:contain;
+  }
+  .menu-panel-inner{
+    width:min(100%,520px);
+    min-height:100%;
+    margin:0 auto;
+    padding-bottom:1rem;
+  }
+  .menu-panel-inner>.eyebrow{margin:.25rem 0 .8rem;font-size:.64rem;letter-spacing:.2em}
+  .menu-panel-inner>nav{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.6rem;
+    margin:.5rem 0 0;
+  }
+  .menu-panel .nav-link{
+    display:flex;
+    align-items:center;
+    min-height:54px;
+    padding:.75rem .9rem;
+    border:1px solid var(--line);
+    border-radius:17px;
+    background:color-mix(in srgb,var(--surface) 90%,transparent);
+    color:var(--text);
+    font-size:clamp(1.02rem,4.7vw,1.25rem);
+    font-weight:600;
+    line-height:1.1;
+  }
+  .menu-panel .nav-link.active,.menu-panel .nav-link:hover{background:var(--surface-2);border-color:color-mix(in srgb,var(--brand) 42%,var(--line));color:var(--text)}
+  .menu-secondary-links{
+    grid-column:1/-1;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:.35rem .75rem;
+    margin-top:.35rem;
+    padding-top:.8rem;
+  }
+  .menu-secondary-links a{padding:.5rem .25rem;font-size:.82rem}
+  .menu-card{
+    min-height:0;
+    margin-top:.9rem;
+    padding:1rem 1.05rem;
+    border:1px solid rgba(255,255,255,.1);
+    border-radius:20px;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-between;
+    gap:.75rem;
+  }
+  .menu-card p{margin:0;max-width:18ch;font-size:.88rem;line-height:1.35}
+  .menu-card .button{min-width:max-content;min-height:42px;padding-inline:1rem;white-space:nowrap;font-size:.82rem}
+  .menu-open .mobile-bottom-nav{opacity:0;pointer-events:none}
+}
+
+@media(max-width:380px){
+  .brand b{font-size:.82rem}
+  .header-actions .icon-button,.menu-button{width:37px;height:37px;flex-basis:37px}
+  .menu-panel-inner>nav{gap:.45rem}
+  .menu-panel .nav-link{min-height:50px;padding:.65rem .7rem;font-size:.98rem}
 }
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
