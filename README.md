@@ -13,6 +13,7 @@
 - identité typographique premium : Sora pour les titres et Inter pour les textes.
 - cache du service worker actualisé pour diffuser immédiatement les nouveaux styles.
 - détection automatique des nouvelles versions et rechargement unique sans intervention.
+- palette verte GBIS : émeraude, vert lumineux, bleu nuit et surfaces naturelles.
 
 ## Orientation
 La V5 transforme le portfolio en une identité numérique premium :

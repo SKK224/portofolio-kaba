@@ -1,15 +1,15 @@
 {
-  "name": "Sekou Kaba — Portfolio V4",
+  "name": "Sekou Kaba — Portfolio professionnel",
   "short_name": "SK Portfolio",
   "start_url": "index.html",
   "display": "standalone",
-  "background_color": "#07101c",
-  "theme_color": "#07111f",
+  "background_color": "#061A16",
+  "theme_color": "#0B2948",
   "icons": [
     {
-      "src": "assets/images/gbis-icon.jpg",
+      "src": "assets/images/gbis-icon.webp",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/webp"
     }
   ]
 }

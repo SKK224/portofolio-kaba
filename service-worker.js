@@ -1,5 +1,5 @@
 
-const CACHE="sk-v5-5-auto-update";
+const CACHE="sk-v5-6-gbis-green";
 const ASSETS=["assets/images/gbis-poster.webp","assets/images/gbis-icon.webp","assets/images/sekou-avatar.webp","assets/images/sekou-pink-suit.webp","assets/images/sekou-studio.webp","assets/images/sekou-vision.webp","assets/images/sekou-blue-suit.webp","operations-pulse.html","clientflow.html","schoolflow.html","404.html", "about.html", "admin.html", "assistant.html", "contact.html", "demo.html", "downloads.html", "experience.html", "gbis-services.html", "gbis-solutions.html", "gbis-vision.html", "gbis.html", "index.html", "journal.html", "projects.html", "resources.html", "services.html", "skills.html", "style.css", "script.js", "analytics-config.js", "manifest.webmanifest", "assets/images/sekou-office.webp", "assets/images/sekou-gbis.webp", "assets/images/gbis-icon.jpg", "assets/images/gbis-horizontal.webp", "assets/documents/sekou-kaba-cv.pdf"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
