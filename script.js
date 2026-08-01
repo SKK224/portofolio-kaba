@@ -4,6 +4,73 @@ const root=document.documentElement;
 let language=localStorage.getItem("sk-lang")||"fr";
 let theme=localStorage.getItem("sk-theme")||"light";
 
+// Traductions de secours V6.4 pour les anciens contenus sans attributs data-fr/data-en.
+const autoTranslations={
+  "ERREUR 404":"404 ERROR","ADMINISTRATION LOCALE":"LOCAL ADMINISTRATION","Code local":"Local code","Ouvrir":"Open",
+  "PROJETS":"PROJECTS","RESSOURCES":"RESOURCES","PROGRESSION":"PROGRESS","Checklist de publication":"Publishing checklist",
+  "Enregistrer localement":"Save locally","Important":"Important","Lire la documentation →":"Read the documentation →",
+  "Pour un véritable espace administrateur sécurisé, il faudra ajouter une authentification et un backend. La version actuelle reste volontairement gratuite et statique.":"A secure administration area will require authentication and a backend. The current version intentionally remains free and static.",
+  "07 / ASK SK":"07 / ASK SK","PROJET 01 · EDTECH":"PROJECT 01 · EDTECH","PROJET 02 · CRM":"PROJECT 02 · CRM","PROJET 03 · OPERATIONS":"PROJECT 03 · OPERATIONS",
+  "Un CRM simple pour aider les petites entreprises à suivre leurs prospects, clients et prochaines actions.":"A simple CRM helping small businesses track prospects, customers and next actions.",
+  "Un prototype d’application de gestion scolaire conçu pour centraliser les opérations essentielles d’un établissement.":"A school management application prototype designed to centralise a school's essential operations.",
+  "Un tableau de bord pour suivre les incidents, les responsabilités, les délais et les indicateurs opérationnels.":"A dashboard for tracking incidents, responsibilities, deadlines and operational indicators.",
+  "STATUT":"STATUS","Prototype conceptuel":"Concept prototype","Prototype fonctionnel en préparation":"Functional prototype in preparation","TYPE":"TYPE","Prototype portfolio":"Portfolio prototype","DONNÉES":"DATA","100 % fictives":"100% fictional",
+  "LE PROBLÈME":"THE PROBLEM","UTILISATEURS":"USERS","FONCTIONNALITÉS":"FEATURES","STACK ENVISAGÉE":"PLANNED STACK","CONFIDENTIALITÉ":"PRIVACY",
+  "Les informations commerciales sont souvent dispersées entre WhatsApp, carnets et fichiers Excel, ce qui provoque des oublis de relance.":"Business information is often scattered across WhatsApp, notebooks and Excel files, leading to missed follow-ups.",
+  "Dirigeants, commerciaux, responsables clientèle et assistants.":"Business owners, sales representatives, customer managers and assistants.",
+  "De nombreuses écoles utilisent encore des cahiers, des fichiers séparés et des échanges WhatsApp pour suivre les élèves, les paiements et les résultats.":"Many schools still use notebooks, separate files and WhatsApp conversations to track students, payments and results.",
+  "Direction, administration, comptabilité, enseignants et parents selon les autorisations.":"Management, administration, accounting, teachers and parents according to their permissions.",
+  "Sans outil central, les incidents et actions correctives deviennent difficiles à suivre, surtout lorsque plusieurs équipes interviennent.":"Without a central tool, incidents and corrective actions become difficult to track, especially when several teams are involved.",
+  "Responsables opérationnels, superviseurs, coordinateurs et direction.":"Operations managers, supervisors, coordinators and management.",
+  "Prospects et clients":"Prospects and customers","Pipeline commercial":"Sales pipeline","Historique des échanges":"Interaction history","Relances et tâches":"Follow-ups and tasks","Opportunités":"Opportunities","Indicateurs commerciaux":"Sales indicators",
+  "Inscriptions et dossiers des élèves":"Student enrolment and records","Classes et enseignants":"Classes and teachers","Paiements et échéances":"Payments and deadlines","Notes, bulletins et absences":"Grades, report cards and absences","Rôles et permissions":"Roles and permissions","Rapports synthétiques":"Summary reports",
+  "Déclaration d’incident":"Incident reporting","Priorité et statut":"Priority and status","Responsable assigné":"Assigned owner","Échéances":"Deadlines","Historique des actions":"Action history","Tableaux de bord":"Dashboards",
+  "Aucune information réelle d’une école, d’un client ou d’un ancien employeur n’est utilisée dans cette démonstration.":"No real information from a school, customer or former employer is used in this demonstration.",
+  "Utilisateurs":"Users","Rapports":"Reports","Paramètres":"Settings","Vue d’ensemble":"Overview","Nouveau":"New","ACTIFS":"ACTIVE","EN COURS":"IN PROGRESS","TAUX":"RATE","Nom":"Name","Statut":"Status","Responsable":"Owner","Actif":"Active","En cours":"In progress","Terminé":"Completed","Utilisateur Test":"Test User",
+  "11 / DÉMONSTRATIONS":"11 / DEMONSTRATIONS","Entreprise Alpha":"Alpha Company","Projet Kankan":"Kankan Project","PME Conakry":"Conakry SME","Gagné":"Won","INCIDENTS":"INCIDENTS","RÉSOLUS":"RESOLVED",
+  "10 / TÉLÉCHARGEMENTS":"10 / DOWNLOADS","CV de Sekou Kaba":"Sekou Kaba's résumé","MODÈLE":"TEMPLATE","Fiche de cadrage projet":"Project scoping sheet",
+  "02 / EXPÉRIENCES":"02 / EXPERIENCE","MINISTÈRE DE LA FONCTION PUBLIQUE":"MINISTRY OF PUBLIC SERVICE","Systèmes d’information":"Information systems","Support":"Support","Digitalisation":"Digitalisation","CR18 · PROJET FERROVIAIRE":"CR18 · RAILWAY PROJECT","Reporting":"Reporting","Coordination":"Coordination","Gestion d’incidents":"Incident management",
+  "GBIS / SERVICES":"GBIS / SERVICES","Diagnostic":"Assessment","Analyse des processus, irritants et priorités.":"Analysis of processes, pain points and priorities.","Prototype":"Prototype","Création rapide d’une première solution testable.":"Rapid creation of a first testable solution.","Déploiement":"Deployment","Mise en ligne, documentation et accompagnement des utilisateurs.":"Launch, documentation and user support.","Amélioration":"Improvement","Mesure des résultats et évolution continue.":"Results measurement and continuous improvement.",
+  "GBIS / SOLUTIONS":"GBIS / SOLUTIONS","CRM simple pour prospects, clients, opportunités et relances.":"Simple CRM for prospects, customers, opportunities and follow-ups.","Suivi des demandes, incidents, tâches et responsabilités.":"Tracking requests, incidents, tasks and responsibilities.","Tableaux de bord et indicateurs pour la prise de décision.":"Dashboards and indicators for decision-making.","Collecte structurée des données et automatisation des notifications.":"Structured data collection and automated notifications.",
+  "GBIS / VISION":"GBIS / VISION","Proximité":"Local understanding","Comprendre le contexte, les pratiques et les contraintes réelles.":"Understand the real context, practices and constraints.","Simplicité":"Simplicity","Créer des outils accessibles et faciles à adopter.":"Create accessible tools that are easy to adopt.","Évolution":"Evolution","Commencer par un besoin prioritaire puis faire grandir la solution.":"Start with one priority need, then grow the solution.","Simplifier.":"Simplify.",
+  "06 / JOURNAL":"06 / JOURNAL","TRANSFORMATION DIGITALE · 6 MIN":"DIGITAL TRANSFORMATION · 6 MIN","Lire l’article →":"Read article →","APPLICATIONS MÉTIERS · 5 MIN":"BUSINESS APPLICATIONS · 5 MIN","STRATÉGIE · 7 MIN":"STRATEGY · 7 MIN",
+  "EDTECH · PROTOTYPE":"EDTECH · PROTOTYPE","UX · Modèle de données · Confidentialité · Démonstration":"UX · Data model · Privacy · Demonstration","CRM · PROTOTYPE":"CRM · PROTOTYPE","Workflow · Automatisation · Tableau de bord · Démonstration":"Workflow · Automation · Dashboard · Demonstration","OPÉRATIONS · PROTOTYPE":"OPERATIONS · PROTOTYPE","Suivi · Responsabilités · Indicateurs · Démonstration":"Tracking · Responsibilities · Indicators · Demonstration",
+  "09 / RESSOURCES":"09 / RESOURCES","GUIDE":"GUIDE","Diagnostic digital express":"Express digital assessment","Accéder →":"Open →","CHECKLIST":"CHECKLIST","Lancement d’une application métier":"Launching a business application",
+  "04 / COMPÉTENCES":"04 / SKILLS","Data & BI":"Data & BI","DevOps":"DevOps","Git · GitHub · Docker · Déploiement · Serveurs":"Git · GitHub · Docker · Deployment · Servers"
+};
+const originalTextNodes=new WeakMap();
+const pageTitles={
+  "Page introuvable — Sekou Kaba":"Page not found — Sekou Kaba","Profil — Sekou Kaba":"Profile — Sekou Kaba",
+  "Dashboard administrateur — Sekou Kaba":"Admin dashboard — Sekou Kaba","Démonstrations — Sekou Kaba":"Demonstrations — Sekou Kaba",
+  "Téléchargements — Sekou Kaba":"Downloads — Sekou Kaba","Expériences — Sekou Kaba":"Experience — Sekou Kaba",
+  "Projets — Sekou Kaba":"Projects — Sekou Kaba","Ressources — Sekou Kaba":"Resources — Sekou Kaba","Compétences — Sekou Kaba":"Skills — Sekou Kaba",
+  "Sekou Kaba — Applications métiers et transformation digitale":"Sekou Kaba — Business applications and digital transformation"
+};
+const originalPageTitle=document.title;
+const autoAltTranslations={
+  "Illustration de ressources numériques, guides et processus":"Illustration of digital resources, guides and processes",
+  "Présentation visuelle GBIS":"GBIS visual presentation","Sekou Kaba en tenue professionnelle":"Sekou Kaba in professional attire",
+  "Sekou Kaba observant l'extérieur":"Sekou Kaba looking outside","Portrait professionnel de Sekou Kaba":"Professional portrait of Sekou Kaba",
+  "Sekou Kaba travaillant sur un ordinateur":"Sekou Kaba working on a computer",
+  "Illustration des projets SchoolFlow, ClientFlow et Operations Pulse":"Illustration of the SchoolFlow, ClientFlow and Operations Pulse projects",
+  "Illustration de services numériques, automatisation et tableaux de bord":"Illustration of digital services, automation and dashboards"
+};
+const originalAlts=new WeakMap();
+function applyAutomaticTranslations(){
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  let node;
+  while((node=walker.nextNode())){
+    const parent=node.parentElement;
+    if(!parent || ["SCRIPT","STYLE","NOSCRIPT"].includes(parent.tagName) || (parent.hasAttribute("data-fr")&&parent.hasAttribute("data-en"))) continue;
+    const current=node.nodeValue.trim();
+    if(!current) continue;
+    if(!originalTextNodes.has(node)) originalTextNodes.set(node,current);
+    const original=originalTextNodes.get(node);
+    const translated=language==="en"?(autoTranslations[original]||original):original;
+    node.nodeValue=node.nodeValue.replace(current,translated);
+  }
+}
+
 function applyTheme(){
   root.dataset.theme=theme;
   $("#themeToggle").textContent=theme==="light"?"◐":"☀";
@@ -22,15 +89,45 @@ function applyLanguage(){
   $$("[data-title-fr][data-title-en]").forEach(el=>{
     el.setAttribute("title", language==="fr" ? el.dataset.titleFr : el.dataset.titleEn);
   });
+  $$("[data-alt-fr][data-alt-en]").forEach(el=>{
+    el.setAttribute("alt", language==="fr" ? el.dataset.altFr : el.dataset.altEn);
+  });
+  $$('img[alt]:not([data-alt-fr])').forEach(img=>{
+    if(!originalAlts.has(img)) originalAlts.set(img,img.getAttribute("alt"));
+    const original=originalAlts.get(img);
+    img.setAttribute("alt",language==="en"?(autoAltTranslations[original]||original):original);
+  });
 
   $("#langToggle").textContent=language==="fr"?"EN":"FR";
   const input=$("#chatInput");
   if(input) input.placeholder=language==="fr"?"Écrivez votre question…":"Type your question…";
   const popupInput=$("#askskPopupInput");
   if(popupInput) popupInput.placeholder=language==="fr"?"Écrivez votre question…":"Type your question…";
+  applyAutomaticTranslations();
+  document.title=language==="en"?(pageTitles[originalPageTitle]||originalPageTitle):originalPageTitle;
+  $$('[aria-label="Envoyer"], [aria-label="Send"]').forEach(el=>el.setAttribute("aria-label",language==="fr"?"Envoyer":"Send"));
   localStorage.setItem("sk-lang",language);
 }
 applyTheme(); applyLanguage();
+
+// Ajoute un visuel éditorial aux pages secondaires qui n'en possèdent pas.
+const supplementalVisuals={
+  "skills.html":"gbis-digital-skills.webp","experience.html":"gbis-digital-skills.webp","admin.html":"gbis-digital-skills.webp",
+  "downloads.html":"gbis-resources-hero.webp","journal.html":"gbis-resources-hero.webp","demo.html":"gbis-projects-hero.webp",
+  "gbis-services.html":"gbis-services-hero.webp","gbis-solutions.html":"gbis-projects-hero.webp","gbis-vision.html":"gbis-digital-skills.webp",
+  "assistant.html":"gbis-digital-skills.webp","contact.html":"gbis-services-hero.webp"
+};
+const currentFile=location.pathname.split("/").pop()||"index.html";
+const supplementalImage=supplementalVisuals[currentFile];
+if(supplementalImage){
+  const hero=$("main .page-hero, main .gbis-hero");
+  if(hero){
+    const figure=document.createElement("figure");
+    figure.className="supplemental-visual reveal reveal-v63";
+    figure.innerHTML=`<img src="assets/images/${supplementalImage}" alt="" loading="lazy" decoding="async">`;
+    hero.insertAdjacentElement("afterend",figure);
+  }
+}
 
 $("#themeToggle")?.addEventListener("click",()=>{theme=theme==="light"?"dark":"light";applyTheme()});
 $("#langToggle")?.addEventListener("click",()=>{language=language==="fr"?"en":"fr";applyLanguage()});

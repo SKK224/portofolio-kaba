@@ -88,3 +88,9 @@ Le cache PWA a également été renouvelé.
 - effet de profondeur à la souris sur les grands visuels ;
 - boutons et cartes plus interactifs ;
 - animations désactivées automatiquement si l’appareil demande moins de mouvement.
+
+## Version V6.4 — visuels et traduction complète
+- quatre nouvelles illustrations originales et optimisées en WebP ;
+- visuels ajoutés aux études de cas et aux pages secondaires trop vides ;
+- traduction FR/EN étendue aux anciens textes, maquettes, titres de page et attributs d’accessibilité ;
+- langue sélectionnée conservée automatiquement entre toutes les pages.
